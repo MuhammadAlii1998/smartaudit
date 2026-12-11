@@ -1,0 +1,31 @@
+name: Deploy web app (Cloudflare Pages)
+# Needs repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and variables
+# VITE_API_BASE, VITE_CONTRIB_BASE, VITE_TURNSTILE_SITEKEY (optional). See DEPLOY.md, step 4.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    if: ${{ vars.VITE_API_BASE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          VITE_CONTRIB_BASE: ${{ vars.VITE_CONTRIB_BASE }}
+          VITE_TURNSTILE_SITEKEY: ${{ vars.VITE_TURNSTILE_SITEKEY }}
+          VITE_GITHUB_REPO: ${{ github.repository }}
+      - name: Publish
+        run: npx --yes wrangler@4 pages deploy apps/web/dist --project-name smartaudit --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

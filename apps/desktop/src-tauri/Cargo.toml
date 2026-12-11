@@ -1,0 +1,23 @@
+[package]
+name = "smartaudit-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "SmartAudit desktop: private Solidity audits on your own computer"
+license = "Apache-2.0"
+
+[lib]
+name = "smartaudit_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-updater = "2"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+base64 = "0.22"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

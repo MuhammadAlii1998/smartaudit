@@ -1,0 +1,60 @@
+{
+  "_comment": "Tool images, pinned versions and per-run limits. Images are built from tools/*/Dockerfile.",
+  "solc_versions": [
+    "0.4.26",
+    "0.5.17",
+    "0.6.12",
+    "0.7.6",
+    "0.8.19",
+    "0.8.20",
+    "0.8.24",
+    "0.8.26",
+    "0.8.28",
+    "0.8.39"
+  ],
+  "tools": {
+    "solc": {
+      "image": "smartaudit/solc:multi",
+      "timeout_s": 60,
+      "memory": "512m",
+      "cpus": "1"
+    },
+    "slither": {
+      "image": "smartaudit/slither:0.11.4",
+      "timeout_s": 120,
+      "memory": "1g",
+      "cpus": "1"
+    },
+    "mythril": {
+      "image": "smartaudit/mythril:0.24.8",
+      "timeout_s": 300,
+      "execution_timeout_s": 120,
+      "max_depth": 22,
+      "memory": "2g",
+      "cpus": "1"
+    },
+    "echidna": {
+      "image": "smartaudit/echidna:2.3.1",
+      "timeout_s": 300,
+      "test_limit": 20000,
+      "seq_len": 30,
+      "memory": "2g",
+      "cpus": "1"
+    }
+  },
+  "sandbox": {
+    "pids_limit": 256,
+    "tmpfs_size": "256m"
+  },
+  "queue": {
+    "workers": 1,
+    "heavy_tools": [
+      "mythril",
+      "echidna"
+    ],
+    "max_jobs_per_user_per_hour": 6,
+    "max_queued_per_user": 2,
+    "max_upload_bytes": 524288,
+    "max_files": 20
+  }
+}

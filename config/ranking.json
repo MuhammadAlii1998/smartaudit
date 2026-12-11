@@ -1,0 +1,14 @@
+{
+  "_comment": "Priority score S = w_severity*(severity/4) + w_tools*(tools_reporting/3) + w_evidence*(1 if exploit trace or failed invariant else 0). Edit the weights here; they must sum to 1.",
+  "weights": {
+    "severity": 0.4,
+    "tools": 0.3,
+    "evidence": 0.3
+  },
+  "max_severity": 4,
+  "tool_count": 3,
+  "merge": {
+    "line_window": 3
+  },
+  "hide_by_default_below_severity": 2
+}

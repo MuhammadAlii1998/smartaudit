@@ -1,0 +1,24 @@
+{
+  "name": "smartaudit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev -w @smartaudit/web",
+    "build": "npm run build -w @smartaudit/web",
+    "test": "npm test -w @smartaudit/ui",
+    "e2e": "npm run e2e -w @smartaudit/web",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "apps/desktop"
+  ],
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
+}

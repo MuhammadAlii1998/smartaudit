@@ -1,0 +1,4 @@
+binaries/*
+!binaries/.keep
+icons/
+gen/

@@ -1,0 +1,66 @@
+{
+  "0.4.26": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.4.26+commit.4563c3fc",
+      "sha256": "5d577b3f7918dd735ab157e2f37a21d06c90469f13868359874f15184f2fa4d0"
+    }
+  },
+  "0.5.17": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.5.17+commit.d19bba13",
+      "sha256": "c35ce7a4d3ffa5747c178b1e24c8541b2e5d8a82c1db3719eb4433a1f19e16f3"
+    }
+  },
+  "0.6.12": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.6.12+commit.27d51765",
+      "sha256": "f6cb519b01dabc61cab4c184a3db11aa591d18151e362fcae850e42cffdfb09a"
+    }
+  },
+  "0.7.6": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.7.6+commit.7338295f",
+      "sha256": "bd69ea85427bf2f4da74cb426ad951dd78db9dfdd01d791208eccc2d4958a6bb"
+    }
+  },
+  "0.8.19": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.19+commit.7dd6d404",
+      "sha256": "7a5c1d3dc9a8eba62bb2ec37192c9178ae5fe8a54a56e5573fd3c9c17cd9eb48"
+    }
+  },
+  "0.8.20": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.20+commit.a1b79de6",
+      "sha256": "0479d44fdf9c501c25337fdc540419f1593b884a87b47f023da4f1c700fda782"
+    }
+  },
+  "0.8.24": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.24+commit.e11b9ed9",
+      "sha256": "fb03a29a517452b9f12bcf459ef37d0a543765bb3bbc911e70a87d6a37c30d5f"
+    }
+  },
+  "0.8.26": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.26+commit.8a97fa7a",
+      "sha256": "d5f23436f443edb85d8e76906d12f0a86ce0490e7663a9e608efeb7a93f149ef"
+    }
+  },
+  "0.8.28": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.28+commit.7893614a",
+      "sha256": "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25"
+    }
+  },
+  "0.8.39": {
+    "linux-amd64": {
+      "path": "solc-linux-amd64-v0.8.39+commit.ce47f2c8",
+      "sha256": "b8b0642d46838575d3177628b685564b52f51f2aee546cb4dce781951d23c666"
+    },
+    "linux-arm64": {
+      "path": "solc-linux-arm64-v0.8.39+commit.ce47f2c8",
+      "sha256": "9dbfa9fe45407d5a0c73a844b0afbc69d5c70ff42867f0334b024218580200e6"
+    }
+  }
+}

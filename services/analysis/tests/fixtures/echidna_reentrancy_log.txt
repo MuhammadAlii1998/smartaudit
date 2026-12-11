@@ -1,0 +1,15 @@
+[2026-12-11 19:28:11.07] [Worker 0] Test echidna_reentrancy_ReentrancyVault falsified!
+  Call sequence:
+SmartAuditHarness.reentrancy_deposit_0(25912970587242209124948141053699982714682845354501226124670137470182090899195) Time delay: 490448 seconds Block delay: 41437
+SmartAuditHarness.reentrancy_deposit_0(125) Time delay: 156190 seconds Block delay: 35248
+SmartAuditHarness.reentrancy_attack_0() Time delay: 127251 seconds Block delay: 35248
+
+[2026-12-11 19:28:11.11] [Worker 2] Test limit reached. Stopping.
+[2026-12-11 19:28:11.11] [Worker 1] Test limit reached. Stopping.
+[2026-12-11 19:28:11.11] [Worker 3] Test limit reached. Stopping.
+[2026-12-11 19:28:13.77] [Worker 0] Test limit reached. Stopping.
+[2026-12-11 19:28:13.77] [status] tests: 1/1, fuzzing: 124/20000, values: [], cov: 0, corpus: 0, gas/s: 4127636
+{"coverage":{},"error":null,"seed":1,"success":true,"tests":[{"contract":"","error":null,"events":[],"name":"name","status":"shrinking","transactions":[{"arguments":["0"],"contract":"","function":"reentrancy_deposit_0","gas":"12500000","gasprice":"0x0","value":"0x0"},{"arguments":[],"contract":"","function":"reentrancy_attack_0","gas":"12500000","gasprice":"0x0","value":"0x0"}],"type":"property"}]}
+--- stderr ---
+WARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.
+

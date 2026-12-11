@@ -1,0 +1,43 @@
+{
+  "_comment": "Ground truth for the golden tests. A tool detects a case when it reports a finding of the same class on the same contract (and function, when given). A finding of the class on a secure case is a false positive.",
+  "files": {
+    "slither_lab/Reentrancy.sol": [
+      {"id": "lab-reentrancy", "contract": "ReentrancyVault", "function": "withdraw", "class": "reentrancy", "vulnerable": true}
+    ],
+    "slither_lab/IntegerOverflow.sol": [
+      {"id": "lab-overflow", "contract": "UncheckedToken", "function": "transfer", "class": "integer_overflow", "vulnerable": true}
+    ],
+    "slither_lab/AccessControl.sol": [
+      {"id": "lab-access-setowner", "contract": "AccessWallet", "function": "setOwner", "class": "access_control", "vulnerable": true},
+      {"id": "lab-access-txorigin", "contract": "AccessWallet", "function": "sweep", "class": "access_control", "vulnerable": true},
+      {"id": "lab-access-kill", "contract": "AccessWallet", "function": "kill", "class": "access_control", "vulnerable": true}
+    ],
+    "slither_lab/FrontRunning.sol": [
+      {"id": "lab-frontrun", "contract": "HashPuzzle", "function": "solve", "class": "front_running", "vulnerable": true}
+    ],
+    "slither_lab/DenialOfService.sol": [
+      {"id": "lab-dos-bid", "contract": "DosAuction", "function": "bid", "class": "denial_of_service", "vulnerable": true},
+      {"id": "lab-dos-refundall", "contract": "DosAuction", "function": "refundAll", "class": "denial_of_service", "vulnerable": true}
+    ],
+    "slither_lab/FixedVault.sol": [
+      {"id": "lab-fixed-vault", "contract": "FixedVault", "function": "withdraw", "class": "reentrancy", "vulnerable": false}
+    ],
+    "SlitherBenchmark_Reentrancy.sol": [
+      {"id": "re-1-classic", "contract": "Case1_Classic", "function": "withdraw", "class": "reentrancy", "vulnerable": true},
+      {"id": "re-2-cross-function", "contract": "Case2_CrossFunction", "function": "withdraw", "class": "reentrancy", "vulnerable": true},
+      {"id": "re-3-cross-contract", "contract": "Case3_CrossContract", "function": "withdraw", "class": "reentrancy", "vulnerable": true},
+      {"id": "re-4-read-only", "contract": "Case4_ReadOnly", "function": "withdraw", "class": "reentrancy", "vulnerable": true},
+      {"id": "re-5-claim-flag", "contract": "Case5_ClaimFlag", "function": "claim", "class": "reentrancy", "vulnerable": true},
+      {"id": "re-6-secure", "contract": "Case6_Secure", "function": "withdraw", "class": "reentrancy", "vulnerable": false}
+    ],
+    "EscrowContract.sol": [
+      {"id": "escrow-refund", "contract": "EscrowContract", "function": "refund", "class": "access_control", "vulnerable": true}
+    ],
+    "FrontRunningGasLab.sol": [
+      {"id": "gaslab-frontrun", "contract": "FrontRunningGasLab", "function": null, "class": "front_running", "vulnerable": true}
+    ],
+    "Echidna_BenchmarkTest.sol": [
+      {"id": "echidna-harness-vault", "contract": "TargetVault", "function": "withdraw", "class": "reentrancy", "vulnerable": true}
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+# SmartAudit web server: Oracle Cloud Always Free Arm VM (or any Linux host with Docker).
+# Run from the repository root:  docker compose -f deploy/server/compose.yml --env-file deploy/server/.env up -d
+#
+# The analysis API launches one locked-down container per tool run (no network, read-only,
+# CPU/memory/time limits, see services/analysis/smartaudit_analysis/sandbox.py) through the
+# host Docker socket. That socket is root-equivalent; the API container exposes no other port than
+# 8787 on the internal network and only Caddy is published. See PRIVACY.md and DEPLOY.md.
+name: smartaudit
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+      CONTRIB_DOMAIN: ${CONTRIB_DOMAIN}
+    depends_on: [analysis]
+
+  analysis:
+    build: { context: ../.., dockerfile: services/analysis/Dockerfile }
+    image: smartaudit/analysis:0.1.0
+    restart: unless-stopped
+    environment:
+      SMARTAUDIT_ALLOWED_ORIGINS: ${WEB_ORIGIN}
+      SMARTAUDIT_DB: /var/lib/smartaudit/jobs.sqlite3
+      SMARTAUDIT_CLIENT_SALT: ${CLIENT_SALT}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # same path inside and outside, so the tool containers can mount the workspaces
+      - /var/lib/smartaudit:/var/lib/smartaudit
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "2" } }
+    mem_limit: 512m
+
+  # Optional: run the contribution service here too instead of a separate free host.
+  contrib:
+    profiles: ["contrib"]
+    build: { context: ../.., dockerfile: services/contrib/Dockerfile }
+    image: smartaudit/contrib:0.1.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      CONTRIB_ADMIN_TOKEN: ${CONTRIB_ADMIN_TOKEN}
+      CONTRIB_ALLOWED_ORIGINS: ${WEB_ORIGIN}
+      FORWARDED_ALLOW_IPS: "*"   # only Caddy can reach this container
+    mem_limit: 256m
+
+volumes:
+  caddy_data:

@@ -1,0 +1,31 @@
+[project]
+name = "smartaudit-analysis"
+version = "0.1.0"
+description = "SmartAudit analysis core: sandboxed Slither, Mythril and Echidna runs, merged and ranked findings."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "pydantic>=2.9",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+desktop = ["cryptography>=43"]
+
+dev = ["pytest>=8", "httpx>=0.27", "cryptography>=43"]
+
+[tool.setuptools.packages.find]
+include = ["smartaudit_analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "docker: needs Docker and the smartaudit/* tool images (tools/build.sh)",
+  "localtools: needs solc and slither on PATH",
+  "slow: runs Mythril or Echidna; minutes",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

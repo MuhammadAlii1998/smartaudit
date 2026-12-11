@@ -1,0 +1,2157 @@
+{
+ "compile": {
+  "ok": true,
+  "solc_version": "0.8.39",
+  "errors": [],
+  "warnings": [],
+  "contracts": [
+   "SlitherBenchmark_Reentrancy.sol:Case1_Classic",
+   "SlitherBenchmark_Reentrancy.sol:Case2_CrossFunction",
+   "SlitherBenchmark_Reentrancy.sol:Case3_CrossContract",
+   "SlitherBenchmark_Reentrancy.sol:Case3_Ledger",
+   "SlitherBenchmark_Reentrancy.sol:Case4_ReadOnly",
+   "SlitherBenchmark_Reentrancy.sol:Case5_ClaimFlag",
+   "SlitherBenchmark_Reentrancy.sol:Case6_Secure"
+  ],
+  "deployable": [
+   "SlitherBenchmark_Reentrancy.sol:Case1_Classic",
+   "SlitherBenchmark_Reentrancy.sol:Case2_CrossFunction",
+   "SlitherBenchmark_Reentrancy.sol:Case3_CrossContract",
+   "SlitherBenchmark_Reentrancy.sol:Case3_Ledger",
+   "SlitherBenchmark_Reentrancy.sol:Case4_ReadOnly",
+   "SlitherBenchmark_Reentrancy.sol:Case5_ClaimFlag",
+   "SlitherBenchmark_Reentrancy.sol:Case6_Secure"
+  ],
+  "abis": {
+   "SlitherBenchmark_Reentrancy.sol:Case1_Classic": [
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "balances",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case2_CrossFunction": [
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "balances",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "internalType": "uint256",
+       "name": "amount",
+       "type": "uint256"
+      }
+     ],
+     "name": "transfer",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case3_CrossContract": [
+    {
+     "inputs": [],
+     "stateMutability": "nonpayable",
+     "type": "constructor"
+    },
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "ledger",
+     "outputs": [
+      {
+       "internalType": "contract Case3_Ledger",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case3_Ledger": [
+    {
+     "inputs": [],
+     "stateMutability": "nonpayable",
+     "type": "constructor"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "who",
+       "type": "address"
+      },
+      {
+       "internalType": "uint256",
+       "name": "v",
+       "type": "uint256"
+      }
+     ],
+     "name": "add",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "bank",
+     "outputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "who",
+       "type": "address"
+      }
+     ],
+     "name": "clear",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "credit",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "to",
+       "type": "address"
+      },
+      {
+       "internalType": "uint256",
+       "name": "v",
+       "type": "uint256"
+      }
+     ],
+     "name": "move",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case4_ReadOnly": [
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "sharePrice",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "shares",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "totalShares",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "amount",
+       "type": "uint256"
+      }
+     ],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case5_ClaimFlag": [
+    {
+     "inputs": [],
+     "name": "REWARD",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "claim",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "claimed",
+     "outputs": [
+      {
+       "internalType": "bool",
+       "name": "",
+       "type": "bool"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "stateMutability": "payable",
+     "type": "receive"
+    }
+   ],
+   "SlitherBenchmark_Reentrancy.sol:Case6_Secure": [
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "balances",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "tools": {
+  "slither": {
+   "tool": "slither",
+   "status": "ok",
+   "duration_s": 0.81,
+   "version": null,
+   "command": [
+    "slither",
+    "/work/SlitherBenchmark_Reentrancy.sol",
+    "--json",
+    "-",
+    "--disable-color"
+   ],
+   "raw_output": "cy.sol\", \"filename_absolute\": \"/work/SlitherBenchmark_Reentrancy.sol\", \"filename_short\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"is_dependency\": false, \"lines\": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77], \"starting_column\": 1, \"ending_column\": 2}, \"additional_fields\": {\"target\": \"contract\", \"convention\": \"CapWords\"}}], \"description\": \"Contract Case3_CrossContract (../work/SlitherBenchmark_Reentrancy.sol#60-77) is not in CapWords\\n\", \"markdown\": \"Contract [Case3_CrossContract](../work/SlitherBenchmark_Reentrancy.sol#L60-L77) is not in CapWords\\n\", \"first_markdown_element\": \"../work/SlitherBenchmark_Reentrancy.sol#L60-L77\", \"id\": \"90f6efafed0cfb7b10de623249d76e495f4741aa1a7403e711388f881bf3e14a\", \"check\": \"naming-convention\", \"impact\": \"Informational\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"contract\", \"name\": \"Case1_Classic\", \"source_mapping\": {\"start\": 315, \"length\": 357, \"filename_relative\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"filename_absolute\": \"/work/SlitherBenchmark_Reentrancy.sol\", \"filename_short\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"is_dependency\": false, \"lines\": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], \"starting_column\": 1, \"ending_column\": 2}, \"additional_fields\": {\"target\": \"contract\", \"convention\": \"CapWords\"}}], \"description\": \"Contract Case1_Classic (../work/SlitherBenchmark_Reentrancy.sol#7-18) is not in CapWords\\n\", \"markdown\": \"Contract [Case1_Classic](../work/SlitherBenchmark_Reentrancy.sol#L7-L18) is not in CapWords\\n\", \"first_markdown_element\": \"../work/SlitherBenchmark_Reentrancy.sol#L7-L18\", \"id\": \"949e6474f44b8b22306c56504ce67a4a9cd19f5551fa592460972a85b6f40631\", \"check\": \"naming-convention\", \"impact\": \"Informational\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"contract\", \"name\": \"Case3_Ledger\", \"source_mapping\": {\"start\": 1662, \"length\": 498, \"filename_relative\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"filename_absolute\": \"/work/SlitherBenchmark_Reentrancy.sol\", \"filename_short\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"is_dependency\": false, \"lines\": [47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58], \"starting_column\": 1, \"ending_column\": 2}, \"additional_fields\": {\"target\": \"contract\", \"convention\": \"CapWords\"}}], \"description\": \"Contract Case3_Ledger (../work/SlitherBenchmark_Reentrancy.sol#47-58) is not in CapWords\\n\", \"markdown\": \"Contract [Case3_Ledger](../work/SlitherBenchmark_Reentrancy.sol#L47-L58) is not in CapWords\\n\", \"first_markdown_element\": \"../work/SlitherBenchmark_Reentrancy.sol#L47-L58\", \"id\": \"cc8f44ae59a8373567f7e73db1465e666e73823ae03dc6fa6f960692df9f824e\", \"check\": \"naming-convention\", \"impact\": \"Informational\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"variable\", \"name\": \"ledger\", \"source_mapping\": {\"start\": 2197, \"length\": 26, \"filename_relative\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"filename_absolute\": \"/work/SlitherBenchmark_Reentrancy.sol\", \"filename_short\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"is_dependency\": false, \"lines\": [61], \"starting_column\": 5, \"ending_column\": 31}, \"type_specific_fields\": {\"parent\": {\"type\": \"contract\", \"name\": \"Case3_CrossContract\", \"source_mapping\": {\"start\": 2162, \"length\": 501, \"filename_relative\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"filename_absolute\": \"/work/SlitherBenchmark_Reentrancy.sol\", \"filename_short\": \"../work/SlitherBenchmark_Reentrancy.sol\", \"is_dependency\": false, \"lines\": [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77], \"starting_column\": 1, \"ending_column\": 2}}}}], \"description\": \"Case3_CrossContract.ledger (../work/SlitherBenchmark_Reentrancy.sol#61) should be immutable \\n\", \"markdown\": \"[Case3_CrossContract.ledger](../work/SlitherBenchmark_Reentrancy.sol#L61) should be immutable \\n\", \"first_markdown_element\": \"../work/SlitherBenchmark_Reentrancy.sol#L61\", \"id\": \"c598201ab2e1e08323517aaa9aacc097e4670461b8401fc6de2b2aa6bfc1cede\", \"check\": \"immutable-states\", \"impact\": \"Optimization\", \"confidence\": \"High\"}]}}\n",
+   "message": "",
+   "findings": [
+    {
+     "title": "Access control: arbitrary-send-eth",
+     "vuln_class": "access_control",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)",
+     "tool": "slither",
+     "check": "arbitrary-send-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 4,
+     "evidence": "Reentrancy in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)\n\tState variables written after the call(s):\n\t- claimed[msg.sender] = true (../work/SlitherBenchmark_Reentrancy.sol#120)\n\tCase5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111) can be used in cross function reentrancies:\n\t- Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121)\n\t- Case5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#40)\n\tCase2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23)\n\t- Case2_CrossFunction.deposit() (../work/SlitherBenchmark_Reentrancy.sol#26)\n\t- Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#41)\n\tCase2_CrossFunction.locked (../work/SlitherBenchmark_Reentrancy.sol#24) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#16)\n\tCase1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8) can be used in cross function reentrancies:\n\t- Case1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8)\n\t- Case1_Classic.deposit() (../work/SlitherBenchmark_Reentrancy.sol#10)\n\t- Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\t- ledger.clear(msg.sender) (../work/SlitherBenchmark_Reentrancy.sol#74)\n\tExternal calls sending eth:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#75)\n\tCase3_CrossContract.locked (../work/SlitherBenchmark_Reentrancy.sol#62) can be used in cross function reentrancies:\n\t- Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#105)\n\tCase4_ReadOnly.locked (../work/SlitherBenchmark_Reentrancy.sol#85) can be used in cross function reentrancies:\n\t- Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "erc20-interface",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 28,
+     "contract": "Case2_CrossFunction",
+     "function": "transfer",
+     "severity": 3,
+     "evidence": "Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) has incorrect ERC20 function interface:Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)",
+     "tool": "slither",
+     "check": "erc20-interface",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-benign",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- totalShares -= amount (../work/SlitherBenchmark_Reentrancy.sol#104)",
+     "tool": "slither",
+     "check": "reentrancy-benign",
+     "exploit_backed": false
+    },
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 4,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/SlitherBenchmark_Reentrancy.sol#4)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case6_Secure.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#133-138):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#136)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 1,
+     "evidence": "Low level call in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 82,
+     "contract": "Case4_ReadOnly",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case4_ReadOnly (../work/SlitherBenchmark_Reentrancy.sol#82-107) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 110,
+     "contract": "Case5_ClaimFlag",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case5_ClaimFlag (../work/SlitherBenchmark_Reentrancy.sol#110-122) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 22,
+     "contract": "Case2_CrossFunction",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 125,
+     "contract": "Case6_Secure",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case6_Secure (../work/SlitherBenchmark_Reentrancy.sol#125-139) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 60,
+     "contract": "Case3_CrossContract",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case3_CrossContract (../work/SlitherBenchmark_Reentrancy.sol#60-77) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 7,
+     "contract": "Case1_Classic",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case1_Classic (../work/SlitherBenchmark_Reentrancy.sol#7-18) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 47,
+     "contract": "Case3_Ledger",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case3_Ledger (../work/SlitherBenchmark_Reentrancy.sol#47-58) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 61,
+     "contract": "Case3_CrossContract",
+     "function": null,
+     "severity": 1,
+     "evidence": "Case3_CrossContract.ledger (../work/SlitherBenchmark_Reentrancy.sol#61) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  "mythril": {
+   "tool": "mythril",
+   "status": "ok",
+   "duration_s": 215.08,
+   "version": null,
+   "command": [
+    "myth",
+    "analyze",
+    "/work/SlitherBenchmark_Reentrancy.sol",
+    "-o",
+    "json",
+    "--execution-timeout",
+    "34",
+    "--max-depth",
+    "22"
+   ],
+   "raw_output": "0565b9050919050565b6103bd816103a3565b82525050565b5f6020820190506103d65f8301846103b4565b92915050565b5f5ffd5b5f819050919050565b6103f2816103e0565b81146103fc575f5ffd5b50565b5f8151905061040d816103e9565b92915050565b5f60208284031215610428576104276103dc565b5b5f610435848285016103ff565b91505092915050565b5f81905092915050565b50565b5f6104565f8361043e565b915061046182610448565b5f82019050919050565b5f6104758261044b565b9150819050919050565b610488816103e0565b82525050565b5f6040820190506104a15f8301856103b4565b6104ae602083018461047f565b939250505056fea264697066735822122096057c36c76df8e8e689e01dbe87d02fcdb612f467a7c76ecb0956e045ae672164736f6c6343000827003360a0604052348015600e575f5ffd5b503373ffffffffffffffffffffffffffffffffffffffff1660808173ffffffffffffffffffffffffffffffffffffffff168152505060805161057e6100685f395f818160fd0152818161019801526102c0015261057e5ff3fe608060405234801561000f575f5ffd5b5060043610610055575f3560e01c80633d0a40611461005957806376cdb03b14610075578063987ff31c14610093578063d5d44d80146100af578063f5d82b6b146100df575b5f5ffd5b610073600480360381019061006e91906103c9565b6100fb565b005b61007d610196565b60405161008a9190610403565b60405180910390f35b6100ad60048036038101906100a8919061044f565b6101ba565b005b6100c960048036038101906100c491906103c9565b6102aa565b6040516100d6919061049c565b60405180910390f35b6100f960048036038101906100f4919061044f565b6102be565b005b7f000000000000000000000000000000000000000000000000000000000000000073ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610152575f5ffd5b5f5f5f8373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f208190555050565b7f000000000000000000000000000000000000000000000000000000000000000081565b805f5f3373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f20541015610202575f5ffd5b805f5f3373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f205f82825461024d91906104e2565b92505081905550805f5f8473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f205f82825461029f9190610515565b925050819055505050565b5f602052805f5260405f205f915090505481565b7f000000000000000000000000000000000000000000000000000000000000000073ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff1614610315575f5ffd5b805f5f8473ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f205f8282546103609190610515565b925050819055505050565b5f5ffd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f6103988261036f565b9050919050565b6103a88161038e565b81146103b2575f5ffd5b50565b5f813590506103c38161039f565b92915050565b5f602082840312156103de576103dd61036b565b5b5f6103eb848285016103b5565b91505092915050565b6103fd8161038e565b82525050565b5f6020820190506104165f8301846103f4565b92915050565b5f819050919050565b61042e8161041c565b8114610438575f5ffd5b50565b5f8135905061044981610425565b92915050565b5f5f604083850312156104655761046461036b565b5b5f610472858286016103b5565b92505060206104838582860161043b565b9150509250929050565b6104968161041c565b82525050565b5f6020820190506104af5f83018461048d565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f6104ec8261041c565b91506104f78361041c565b925082820390508181111561050f5761050e6104b5565b5b92915050565b5f61051f8261041c565b915061052a8361041c565b9250828201905080821115610542576105416104b5565b5b9291505056fea2646970667358221220b3450903342dc50299721fb1f42da546b8a154c34567c9356dd396e86f22013864736f6c63430008270033\", \"name\": \"unknown\", \"origin\": \"0xaffeaffeaffeaffeaffeaffeaffeaffeaffeaffe\", \"value\": \"0x0\"}, {\"address\": \"0x901d12ebe1b195e5aa8748e62bd7734ae19b51f\", \"calldata\": \"0x3ccfd60b\", \"input\": \"0x3ccfd60b\", \"name\": \"withdraw()\", \"origin\": \"0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef\", \"resolved_input\": null, \"value\": \"0x0\"}]}}], \"success\": true}\n",
+   "message": "",
+   "findings": [
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 61,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "fallback",
+     "severity": 3,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode: Case3_Ledger public ledger\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Access control: Unprotected Ether Withdrawal",
+     "vuln_class": "access_control",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 4,
+     "evidence": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-105",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Denial of service: Multiple Calls in a Single Transaction",
+     "vuln_class": "denial_of_service",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-113",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 16,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 120,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 3,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 120,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 40,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 41,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 41,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "#utility.yul",
+     "line": 24,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "clear",
+     "severity": 3,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode:   if \nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    }
+   ]
+  },
+  "echidna": {
+   "tool": "echidna",
+   "status": "ok",
+   "duration_s": 18.3,
+   "version": null,
+   "command": [
+    "echidna",
+    "/work/__SmartAuditHarness.sol",
+    "--contract",
+    "SmartAuditHarness",
+    "--config",
+    "/work/_sa/echidna.yaml",
+    "--format",
+    "json",
+    "--disable-slither"
+   ],
+   "raw_output": "ker 2] Test echidna_reentrancy_Case1_Classic falsified!\n  Call sequence:\nSmartAuditHarness.reentrancy_attack_6() from: 0x0000000000000000000000000000000000020000 Time delay: 526194 seconds Block delay: 1123\nSmartAuditHarness.reentrancy_attack_6() from: 0x0000000000000000000000000000000000020000 Time delay: 525476 seconds Block delay: 2511\nSmartAuditHarness.reentrancy_deposit_0(25973550543264469727206958946316661693277370743812091566703282640900828709213) from: 0x0000000000000000000000000000000000020000 Time delay: 65535 seconds Block delay: 58783\nSmartAuditHarness.reentrancy_deposit_2(45249834826187625937598262545705626570019143596345208513641771259763731974258) from: 0x0000000000000000000000000000000000020000 Time delay: 463588 seconds Block delay: 49415\nSmartAuditHarness.reentrancy_deposit_2(4370001) from: 0x0000000000000000000000000000000000020000 Time delay: 463588 seconds Block delay: 1984\nSmartAuditHarness.reentrancy_deposit_6(40470363239931109886273679691410901094220448561160798909686186676567350799047) from: 0x0000000000000000000000000000000000020000 Time delay: 463588 seconds Block delay: 55538\nSmartAuditHarness.reentrancy_attack_1() from: 0x0000000000000000000000000000000000020000 Time delay: 127251 seconds Block delay: 60267\nSmartAuditHarness.reentrancy_deposit_4(1524785992) from: 0x0000000000000000000000000000000000010000 Time delay: 66543 seconds Block delay: 15562\nSmartAuditHarness.reentrancy_deposit_6(46134175075330001058918309360158301730228433351996504222445650695330042721324) from: 0x0000000000000000000000000000000000010000 Time delay: 50417 seconds Block delay: 45228\nSmartAuditHarness.reentrancy_attack_2() from: 0x0000000000000000000000000000000000020000 Time delay: 117472 seconds Block delay: 7323\nSmartAuditHarness.reentrancy_attack_0() from: 0x0000000000000000000000000000000000010000 Time delay: 400981 seconds Block delay: 1123\n\n[2026-12-11 19:50:42.22] [status] tests: 1/5, fuzzing: 2852/20000, values: [], cov: 0, corpus: 0, shrinking: W2:971/5000(2), gas/s: 143310051\n[2026-12-11 19:50:45.24] [status] tests: 1/5, fuzzing: 6386/20000, values: [], cov: 0, corpus: 0, shrinking: W2:2294/5000(2), gas/s: 176618574\n[2026-12-11 19:50:48.24] [status] tests: 1/5, fuzzing: 9548/20000, values: [], cov: 0, corpus: 0, shrinking: W2:3496/5000(2), gas/s: 159093789\n[2026-12-11 19:50:51.24] [status] tests: 1/5, fuzzing: 12369/20000, values: [], cov: 0, corpus: 0, shrinking: W2:4563/5000(2), gas/s: 140157239\n[2026-12-11 19:50:53.74] [Worker 0] Test limit reached. Stopping.\n[2026-12-11 19:50:53.76] [Worker 3] Test limit reached. Stopping.\n[2026-12-11 19:50:53.87] [Worker 1] Test limit reached. Stopping.\n[2026-12-11 19:50:54.25] [status] tests: 1/5, fuzzing: 16120/20000, values: [], cov: 0, corpus: 0, gas/s: 187289536\n[2026-12-11 19:50:56.92] [Worker 2] Test limit reached. Stopping.\n[2026-12-11 19:50:56.93] [status] tests: 1/5, fuzzing: 20088/20000, values: [], cov: 0, corpus: 0, gas/s: 200197099\n{\"coverage\":{},\"error\":null,\"seed\":1,\"success\":true,\"tests\":[{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"shrinking\",\"transactions\":[{\"arguments\":[\"0\"],\"contract\":\"\",\"function\":\"reentrancy_deposit_0\",\"gas\":\"12500000\",\"gasprice\":\"0x0\",\"value\":\"0x0\"},{\"arguments\":[],\"contract\":\"\",\"function\":\"reentrancy_attack_0\",\"gas\":\"12500000\",\"gasprice\":\"0x0\",\"value\":\"0x0\"}],\"type\":\"property\"},{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"fuzzing\",\"transactions\":null,\"type\":\"property\"},{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"fuzzing\",\"transactions\":null,\"type\":\"property\"},{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"fuzzing\",\"transactions\":null,\"type\":\"property\"},{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"fuzzing\",\"transactions\":null,\"type\":\"property\"}]}\n--- stderr ---\nWARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.\n",
+   "message": "Generated a harness with the properties: echidna_reentrancy_Case1_Classic, echidna_reentrancy_Case2_CrossFunction, echidna_reentrancy_Case3_CrossContract, echidna_reentrancy_Case4_ReadOnly, echidna_reentrancy_Case6_Secure",
+   "findings": [
+    {
+     "title": "Reentrancy: invariant echidna_reentrancy_Case1_Classic broken",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": null,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Echidna falsified echidna_reentrancy_Case1_Classic with the call sequence: reentrancy_attack_6(); reentrancy_attack_6(); reentrancy_deposit_0(25973550543264469727206958946316661693277370743812091566703282640900828709213); reentrancy_deposit_2(45249834826187625937598262545705626570019143596345208513641771259763731974258); reentrancy_deposit_2(4370001); reentrancy_deposit_6(40470363239931109886273679691410901094220448561160798909686186676567350799047); reentrancy_attack_1(); reentrancy_deposit_4(1524785992); reentrancy_deposit_6(46134175075330001058918309360158301730228433351996504222445650695330042721324); reentrancy_attack_2(); reentrancy_attack_0()",
+     "tool": "echidna",
+     "check": "echidna_reentrancy_Case1_Classic",
+     "exploit_backed": true
+    }
+   ]
+  }
+ },
+ "merged": [
+  {
+   "id": "071314123cd6",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 14,
+   "contract": "Case1_Classic",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "echidna",
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#16)\n\tCase1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8) can be used in cross function reentrancies:\n\t- Case1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8)\n\t- Case1_Classic.deposit() (../work/SlitherBenchmark_Reentrancy.sol#10)\n\t- Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17)",
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[echidna:echidna_reentrancy_Case1_Classic] Echidna falsified echidna_reentrancy_Case1_Classic with the call sequence: reentrancy_attack_6(); reentrancy_attack_6(); reentrancy_deposit_0(25973550543264469727206958946316661693277370743812091566703282640900828709213); reentrancy_deposit_2(45249834826187625937598262545705626570019143596345208513641771259763731974258); reentrancy_deposit_2(4370001); reentrancy_deposit_6(40470363239931109886273679691410901094220448561160798909686186676567350799047); reentrancy_attack_1(); reentrancy_deposit_4(1524785992); reentrancy_deposit_6(46134175075330001058918309360158301730228433351996504222445650695330042721324); reentrancy_attack_2(); reentrancy_attack_0()"
+   ],
+   "exploit_backed": true,
+   "score": 1.0,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#16)\n\tCase1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8) can be used in cross function reentrancies:\n\t- Case1_Classic.balances (../work/SlitherBenchmark_Reentrancy.sol#8)\n\t- Case1_Classic.deposit() (../work/SlitherBenchmark_Reentrancy.sol#10)\n\t- Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 16,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: invariant echidna_reentrancy_Case1_Classic broken",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": null,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Echidna falsified echidna_reentrancy_Case1_Classic with the call sequence: reentrancy_attack_6(); reentrancy_attack_6(); reentrancy_deposit_0(25973550543264469727206958946316661693277370743812091566703282640900828709213); reentrancy_deposit_2(45249834826187625937598262545705626570019143596345208513641771259763731974258); reentrancy_deposit_2(4370001); reentrancy_deposit_6(40470363239931109886273679691410901094220448561160798909686186676567350799047); reentrancy_attack_1(); reentrancy_deposit_4(1524785992); reentrancy_deposit_6(46134175075330001058918309360158301730228433351996504222445650695330042721324); reentrancy_attack_2(); reentrancy_attack_0()",
+     "tool": "echidna",
+     "check": "echidna_reentrancy_Case1_Classic",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "0cf4c75e1410",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 38,
+   "contract": "Case2_CrossFunction",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#40)\n\tCase2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23)\n\t- Case2_CrossFunction.deposit() (../work/SlitherBenchmark_Reentrancy.sol#26)\n\t- Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#41)\n\tCase2_CrossFunction.locked (../work/SlitherBenchmark_Reentrancy.sol#24) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)",
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[mythril:SWC-107] Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.9,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/SlitherBenchmark_Reentrancy.sol#40)\n\tCase2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.balances (../work/SlitherBenchmark_Reentrancy.sol#23)\n\t- Case2_CrossFunction.deposit() (../work/SlitherBenchmark_Reentrancy.sol#26)\n\t- Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#41)\n\tCase2_CrossFunction.locked (../work/SlitherBenchmark_Reentrancy.sol#24) can be used in cross function reentrancies:\n\t- Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 40,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 41,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 41,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: locked = false\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "fc1d8b05203f",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 72,
+   "contract": "Case3_CrossContract",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\t- ledger.clear(msg.sender) (../work/SlitherBenchmark_Reentrancy.sol#74)\n\tExternal calls sending eth:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#75)\n\tCase3_CrossContract.locked (../work/SlitherBenchmark_Reentrancy.sol#62) can be used in cross function reentrancies:\n\t- Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76)",
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.9,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\t- ledger.clear(msg.sender) (../work/SlitherBenchmark_Reentrancy.sol#74)\n\tExternal calls sending eth:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#75)\n\tCase3_CrossContract.locked (../work/SlitherBenchmark_Reentrancy.sol#62) can be used in cross function reentrancies:\n\t- Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "c5a8aa299247",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 118,
+   "contract": "Case5_ClaimFlag",
+   "function": "claim",
+   "severity": 4,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)\n\tState variables written after the call(s):\n\t- claimed[msg.sender] = true (../work/SlitherBenchmark_Reentrancy.sol#120)\n\tCase5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111) can be used in cross function reentrancies:\n\t- Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121)\n\t- Case5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111)",
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+    "[mythril:SWC-107] Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.9,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 4,
+     "evidence": "Reentrancy in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)\n\tState variables written after the call(s):\n\t- claimed[msg.sender] = true (../work/SlitherBenchmark_Reentrancy.sol#120)\n\tCase5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111) can be used in cross function reentrancies:\n\t- Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121)\n\t- Case5_ClaimFlag.claimed (../work/SlitherBenchmark_Reentrancy.sol#111)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 120,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 3,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 120,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: claimed[msg.sender] = true\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "28891c30cbf8",
+   "title": "Access control: Unprotected Ether Withdrawal",
+   "vuln_class": "access_control",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 118,
+   "contract": "Case5_ClaimFlag",
+   "function": "claim",
+   "severity": 4,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-105] Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.8,
+   "members": [
+    {
+     "title": "Access control: Unprotected Ether Withdrawal",
+     "vuln_class": "access_control",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 4,
+     "evidence": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: msg.sender.call{value: REWARD}(\"\")\nExploit transaction sequence: unknown(value=0x0); claim()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-105",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "7b3da2be175a",
+   "title": "requirement violation",
+   "vuln_class": "other",
+   "file": "#utility.yul",
+   "line": 24,
+   "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+   "function": "clear",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-123] A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode:   if \nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "#utility.yul",
+     "line": 24,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "clear",
+     "severity": 3,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode:   if \nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "151b69f0ccaa",
+   "title": "Front-running: Transaction Order Dependence",
+   "vuln_class": "front_running",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 14,
+   "contract": "Case1_Classic",
+   "function": "withdraw",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-114] The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "3f89f872bfdf",
+   "title": "Front-running: Transaction Order Dependence",
+   "vuln_class": "front_running",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 38,
+   "contract": "Case2_CrossFunction",
+   "function": "withdraw",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-114] The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "502fee228b02",
+   "title": "requirement violation",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 61,
+   "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+   "function": "fallback",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-123] A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode: Case3_Ledger public ledger\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 61,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "fallback",
+     "severity": 3,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments).\nCode: Case3_Ledger public ledger\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "7ecfcb8e98e5",
+   "title": "Front-running: Transaction Order Dependence",
+   "vuln_class": "front_running",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 136,
+   "contract": "Case6_Secure",
+   "function": "withdraw",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-114] The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "37c5b33b5f2c",
+   "title": "Denial of service: Multiple Calls in a Single Transaction",
+   "vuln_class": "denial_of_service",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 72,
+   "contract": "Case3_CrossContract",
+   "function": "withdraw",
+   "severity": 2,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-113] Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.6,
+   "members": [
+    {
+     "title": "Denial of service: Multiple Calls in a Single Transaction",
+     "vuln_class": "denial_of_service",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-113",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "6506432e877d",
+   "title": "Reentrancy: External Call To User-Supplied Address",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 136,
+   "contract": "Case6_Secure",
+   "function": "withdraw",
+   "severity": 2,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.6,
+   "members": [
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "412d6e4e4272",
+   "title": "Access control: arbitrary-send-eth",
+   "vuln_class": "access_control",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 72,
+   "contract": "Case3_CrossContract",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:arbitrary-send-eth] Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)"
+   ],
+   "exploit_backed": false,
+   "score": 0.5,
+   "members": [
+    {
+     "title": "Access control: arbitrary-send-eth",
+     "vuln_class": "access_control",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)",
+     "tool": "slither",
+     "check": "arbitrary-send-eth",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "342e490cf91a",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 102,
+   "contract": "Case4_ReadOnly",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#105)\n\tCase4_ReadOnly.locked (../work/SlitherBenchmark_Reentrancy.sol#85) can be used in cross function reentrancies:\n\t- Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106)",
+    "[slither:reentrancy-benign] Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- totalShares -= amount (../work/SlitherBenchmark_Reentrancy.sol#104)"
+   ],
+   "exploit_backed": false,
+   "score": 0.5,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- locked = false (../work/SlitherBenchmark_Reentrancy.sol#105)\n\tCase4_ReadOnly.locked (../work/SlitherBenchmark_Reentrancy.sol#85) can be used in cross function reentrancies:\n\t- Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-benign",
+     "vuln_class": "reentrancy",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "Reentrancy in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)\n\tState variables written after the call(s):\n\t- totalShares -= amount (../work/SlitherBenchmark_Reentrancy.sol#104)",
+     "tool": "slither",
+     "check": "reentrancy-benign",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "16a93ccae7b7",
+   "title": "erc20-interface",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 28,
+   "contract": "Case2_CrossFunction",
+   "function": "transfer",
+   "severity": 3,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:erc20-interface] Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) has incorrect ERC20 function interface:Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)"
+   ],
+   "exploit_backed": false,
+   "score": 0.4,
+   "members": [
+    {
+     "title": "erc20-interface",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 28,
+     "contract": "Case2_CrossFunction",
+     "function": "transfer",
+     "severity": 3,
+     "evidence": "Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) has incorrect ERC20 function interface:Case2_CrossFunction.transfer(address,uint256) (../work/SlitherBenchmark_Reentrancy.sol#28-32)",
+     "tool": "slither",
+     "check": "erc20-interface",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "84671011915c",
+   "title": "solc-version",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 4,
+   "contract": null,
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:solc-version] Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/SlitherBenchmark_Reentrancy.sol#4)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 4,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/SlitherBenchmark_Reentrancy.sol#4)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "ba43c5e0db78",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 7,
+   "contract": "Case1_Classic",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case1_Classic (../work/SlitherBenchmark_Reentrancy.sol#7-18) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 7,
+     "contract": "Case1_Classic",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case1_Classic (../work/SlitherBenchmark_Reentrancy.sol#7-18) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "0700671e5a0c",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 14,
+   "contract": "Case1_Classic",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 14,
+     "contract": "Case1_Classic",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case1_Classic.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#14)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "b6c9b0e268c1",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 22,
+   "contract": "Case2_CrossFunction",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 22,
+     "contract": "Case2_CrossFunction",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case2_CrossFunction (../work/SlitherBenchmark_Reentrancy.sol#22-43) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "4b659e731156",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 38,
+   "contract": "Case2_CrossFunction",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 38,
+     "contract": "Case2_CrossFunction",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case2_CrossFunction.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#34-42):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#38)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "a242aba6997f",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 47,
+   "contract": "Case3_Ledger",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case3_Ledger (../work/SlitherBenchmark_Reentrancy.sol#47-58) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 47,
+     "contract": "Case3_Ledger",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case3_Ledger (../work/SlitherBenchmark_Reentrancy.sol#47-58) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "d330057b0c7d",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 60,
+   "contract": "Case3_CrossContract",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case3_CrossContract (../work/SlitherBenchmark_Reentrancy.sol#60-77) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 60,
+     "contract": "Case3_CrossContract",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case3_CrossContract (../work/SlitherBenchmark_Reentrancy.sol#60-77) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "90b057d7d6a4",
+   "title": "immutable-states",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 61,
+   "contract": "Case3_CrossContract",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:immutable-states] Case3_CrossContract.ledger (../work/SlitherBenchmark_Reentrancy.sol#61) should be immutable"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 61,
+     "contract": "Case3_CrossContract",
+     "function": null,
+     "severity": 1,
+     "evidence": "Case3_CrossContract.ledger (../work/SlitherBenchmark_Reentrancy.sol#61) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "7a0c6ce6de50",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 72,
+   "contract": "Case3_CrossContract",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 72,
+     "contract": "Case3_CrossContract",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case3_CrossContract.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#68-76):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#72)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "997d41489af6",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 82,
+   "contract": "Case4_ReadOnly",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case4_ReadOnly (../work/SlitherBenchmark_Reentrancy.sol#82-107) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 82,
+     "contract": "Case4_ReadOnly",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case4_ReadOnly (../work/SlitherBenchmark_Reentrancy.sol#82-107) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "f129e64ded79",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 102,
+   "contract": "Case4_ReadOnly",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 102,
+     "contract": "Case4_ReadOnly",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case4_ReadOnly.withdraw(uint256) (../work/SlitherBenchmark_Reentrancy.sol#97-106):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#102)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "7893c996c176",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 110,
+   "contract": "Case5_ClaimFlag",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case5_ClaimFlag (../work/SlitherBenchmark_Reentrancy.sol#110-122) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 110,
+     "contract": "Case5_ClaimFlag",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case5_ClaimFlag (../work/SlitherBenchmark_Reentrancy.sol#110-122) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "451d85041114",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 118,
+   "contract": "Case5_ClaimFlag",
+   "function": "claim",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 118,
+     "contract": "Case5_ClaimFlag",
+     "function": "claim",
+     "severity": 1,
+     "evidence": "Low level call in Case5_ClaimFlag.claim() (../work/SlitherBenchmark_Reentrancy.sol#116-121):\n\t- (ok,None) = msg.sender.call{value: REWARD}() (../work/SlitherBenchmark_Reentrancy.sol#118)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "9c74f4c87590",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 125,
+   "contract": "Case6_Secure",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Case6_Secure (../work/SlitherBenchmark_Reentrancy.sol#125-139) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 125,
+     "contract": "Case6_Secure",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Case6_Secure (../work/SlitherBenchmark_Reentrancy.sol#125-139) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "4e06c6bd361d",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "line": 136,
+   "contract": "Case6_Secure",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in Case6_Secure.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#133-138):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#136)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "SlitherBenchmark_Reentrancy.sol",
+     "line": 136,
+     "contract": "Case6_Secure",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in Case6_Secure.withdraw() (../work/SlitherBenchmark_Reentrancy.sol#133-138):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/SlitherBenchmark_Reentrancy.sol#136)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Automatic HTTPS (Let's Encrypt). No request bodies or query strings are logged.
+{
+	admin off
+}
+
+{$API_DOMAIN} {
+	request_body {
+		max_size 1MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	reverse_proxy analysis:8787
+}
+
+{$CONTRIB_DOMAIN} {
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy contrib:8788
+}

@@ -1,0 +1,187 @@
+import { expect, test, type Page, type Request } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+/**
+ * End-to-end flows of the web app. The analysis and contribution services are replaced by
+ * Playwright routes that return real reports recorded by the golden run
+ * (benchmarks/golden/reports), and the chat model by a scripted engine (E2E builds only).
+ */
+const GOLDEN = resolve(__dirname, "../../../benchmarks/golden/reports");
+const before = JSON.parse(readFileSync(`${GOLDEN}/slither_lab__Reentrancy.sol.json`, "utf8"));
+const after = JSON.parse(readFileSync(`${GOLDEN}/slither_lab__FixedVault.sol.json`, "utf8"));
+const CANARY = "CANARY_e2e_7731";
+const CONTRACT = readFileSync(resolve(__dirname, "../../../benchmarks/contracts/slither_lab/Reentrancy.sol"), "utf8").replace(
+  "contract ReentrancyVault",
+  `// ${CANARY}\ncontract ReentrancyVault`,
+);
+const FIXED = CONTRACT.replace(
+  /\(bool ok, \) = msg\.sender\.call\{value: amount\}\(""\);\n\s*require\(ok, "transfer failed"\);\n\s*balances\[msg\.sender\] = 0;/,
+  'balances[msg.sender] = 0;\n        (bool ok, ) = msg.sender.call{value: amount}("");\n        require(ok, "transfer failed");',
+);
+
+interface Seen {
+  hosts: Set<string>;
+  bodies: { url: string; body: string }[];
+}
+
+async function mockServices(page: Page, opts: { contribStatus?: number } = {}): Promise<Seen> {
+  const seen: Seen = { hosts: new Set(), bodies: [] };
+  page.on("request", (r: Request) => {
+    const u = new URL(r.url());
+    if (u.hostname !== "localhost") seen.hosts.add(u.hostname);
+    if (r.method() !== "GET") seen.bodies.push({ url: r.url(), body: r.postData() ?? "" });
+  });
+  let audits = 0;
+  const reports: Record<string, unknown> = {};
+  await page.route("http://api.test/api/info", (r) => r.fulfill({ json: { mode: "web", privacy_notice: "Your contract is sent to the SmartAudit server only to run the tools. No network, deleted after the run, no contract text in logs." } }));
+  await page.route("http://api.test/api/audits", async (r) => {
+    const body = r.request().postDataJSON();
+    const id = `job${++audits}`;
+    const content: string = body.files[0].content;
+    reports[id] = content.includes("balances[msg.sender] = 0;\n        (bool ok") ? after : before;
+    await r.fulfill({ status: 202, json: { id, status: "queued", position: 1, tools: {}, report: null, error: null } });
+  });
+  await page.route(/http:\/\/api\.test\/api\/audits\/job\d+$/, async (r) => {
+    if (r.request().method() === "DELETE") return r.fulfill({ status: 204, body: "" });
+    const id = r.request().url().split("/").pop()!;
+    const rep = reports[id] as { tools: unknown };
+    await r.fulfill({ json: { id, status: "done", position: 0, tools: rep.tools, report: rep, error: null } });
+  });
+  await page.route("http://api.test/api/compile", (r) =>
+    r.fulfill({ json: { ok: true, solc_version: "0.8.39", errors: [], warnings: [], contracts: ["Reentrancy.sol:ReentrancyVault"], deployable: [] } }),
+  );
+  await page.route("http://contrib.test/v1/contributions", (r) =>
+    r.fulfill({ status: opts.contribStatus ?? 201, json: { package_id: r.request().postDataJSON().package.package_id, withdraw_token: "tok", status: "pending" } }),
+  );
+  await page.route(/http:\/\/contrib\.test\/v1\/contributions\/.+/, (r) => r.fulfill({ status: 204, body: "" }));
+  return seen;
+}
+
+async function injectEngine(page: Page, replies: string[]) {
+  await page.addInitScript((rs: string[]) => {
+    const queue = [...rs];
+    (window as unknown as Record<string, unknown>).__SMARTAUDIT_TEST_ENGINE__ = {
+      id: "scripted",
+      label: "Scripted test model",
+      external: false,
+      contractBudget: 40000,
+      load: async () => undefined,
+      complete: async () => queue.shift() ?? "Nothing more to add [F1].",
+    };
+  }, replies);
+}
+
+async function runAudit(page: Page) {
+  await page.goto("/");
+  await expect(page.getByTestId("privacy-notice")).toContainText("no contract text in logs");
+  await page.getByLabel("File name for the pasted contract").fill("Reentrancy.sol");
+  await page.locator("#paste").fill(CONTRACT);
+  await page.getByRole("button", { name: "Run audit" }).click();
+  await expect(page.getByTestId("merged-report")).toBeVisible();
+}
+
+test("audit shows three tool tabs and a ranked merged report", async ({ page }) => {
+  await mockServices(page);
+  await injectEngine(page, []);
+  await runAudit(page);
+  const report = page.getByTestId("merged-report");
+  await expect(report.locator("tbody tr").first()).toContainText("Reentrancy");
+  await expect(report.locator("tbody tr").first()).toContainText("withdraw");
+  for (const tool of ["Slither", "Mythril", "Echidna"]) {
+    await page.getByRole("tab", { name: new RegExp(tool) }).click();
+    await expect(page.getByTestId(`tool-${tool.toLowerCase()}`)).toContainText("Finished");
+  }
+  await expect(page.getByTestId("tool-echidna")).toContainText("echidna_reentrancy_ReentrancyVault");
+  // keyboard navigation between tabs
+  await page.getByRole("tab", { name: /Echidna/ }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Fix and compare" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("chat explains with citations, proposes a fix, and the re-run is compared", async ({ page }) => {
+  await mockServices(page);
+  await injectEngine(page, [
+    '```tool\n{"name": "normalize", "args": {}}\n```',
+    "withdraw sends ETH before it clears the balance, so a contract can re-enter and withdraw again [F1] [T:slither].",
+    "```tool\n" + JSON.stringify({ name: "propose_fix", args: { path: "Reentrancy.sol", content: FIXED, fixes: ["F1"] } }) + "\n```",
+    "I moved the balance update before the external call (checks-effects-interactions) [F1] [KB-RE-01].",
+  ]);
+  await runAudit(page);
+  await page.getByRole("button", { name: "Load the model" }).click();
+  const input = page.getByLabel("Message");
+  await input.fill("What is wrong?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".msg.assistant").first()).toContainText("re-enter");
+  await expect(page.locator(".msg.assistant").first().locator(".warn")).toHaveCount(0);
+
+  await input.fill("Fix F1");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".msg.note")).toContainText("compiles");
+  await page.getByRole("tab", { name: "Fix and compare" }).click();
+  await expect(page.getByTestId("diff-view")).toContainText("balances[msg.sender] = 0;");
+  await page.getByRole("button", { name: /Re-run the three tools/ }).click();
+  const cmp = page.getByTestId("comparison");
+  await expect(cmp).toContainText("Fixed (");
+  await expect(cmp.locator("section").first()).toContainText("Reentrancy");
+});
+
+test("an answer without citations is marked unverified", async ({ page }) => {
+  await mockServices(page);
+  await injectEngine(page, ["This contract is also exposed to flash-loan oracle manipulation in every function, which is critical."]);
+  await runAudit(page);
+  await page.getByRole("button", { name: "Load the model" }).click();
+  await page.getByLabel("Message").fill("Anything else?");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".msg.assistant .warn")).toContainText("unverified");
+});
+
+test("sharing is off by default and the package carries no contract text", async ({ page }) => {
+  const seen = await mockServices(page);
+  await injectEngine(page, []);
+  await runAudit(page);
+  const panel = page.getByTestId("consent-panel");
+  await expect(page.getByTestId("consent-toggle")).not.toBeChecked();
+  await expect(panel.getByTestId("package-preview")).toHaveCount(0);
+  await page.getByTestId("consent-toggle").check();
+  const preview = await panel.getByTestId("package-preview").textContent();
+  expect(preview).toContain('"vuln_class": "reentrancy"');
+  for (const leak of [CANARY, "ReentrancyVault", "withdraw", "msg.sender", ".sol"]) expect(preview).not.toContain(leak);
+  await page.getByTestId("consent-send").click();
+  await expect(panel).toContainText("withdraw this contribution until it enters a training run");
+  await panel.getByRole("button", { name: "Withdraw this contribution" }).click();
+  await expect(panel).toContainText("Withdrawn");
+  const contrib = seen.bodies.filter((b) => b.url.startsWith("http://contrib.test"));
+  expect(contrib.length).toBe(1);
+  expect(contrib[0].body).not.toContain(CANARY);
+  expect(contrib[0].body).not.toContain("ReentrancyVault");
+});
+
+test("the contract goes only to the analysis service, and chat text goes nowhere", async ({ page }) => {
+  const seen = await mockServices(page);
+  await injectEngine(page, [`Reentrancy in withdraw [F1]. Secret chat marker ${CANARY}-chat.`]);
+  await runAudit(page);
+  await page.getByRole("button", { name: "Load the model" }).click();
+  await page.getByLabel("Message").fill(`My question mentions ${CANARY}-question`);
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".msg.assistant")).toContainText("Secret chat marker");
+  expect([...seen.hosts].sort()).toEqual(["api.test"]);
+  for (const b of seen.bodies) {
+    expect(b.body).not.toContain(`${CANARY}-question`);
+    expect(b.body).not.toContain(`${CANARY}-chat`);
+    if (b.body.includes(CANARY)) expect(b.url).toMatch(/^http:\/\/api\.test\/api\/(audits|compile)$/);
+  }
+});
+
+test("without WebGPU the chat explains why and the audit still works", async ({ page }) => {
+  await mockServices(page);
+  await page.addInitScript(() => Object.defineProperty(navigator, "gpu", { value: undefined, configurable: true }));
+  await runAudit(page);
+  await expect(page.locator(".chat")).toContainText("no WebGPU");
+});
+
+test("download page links to the latest release", async ({ page }) => {
+  await mockServices(page);
+  await page.goto("/#/download");
+  await expect(page.getByTestId("download-link")).toHaveAttribute("href", /releases\/latest$/);
+});

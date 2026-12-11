@@ -1,0 +1,821 @@
+{
+ "compile": {
+  "ok": true,
+  "solc_version": "0.8.39",
+  "errors": [],
+  "warnings": [],
+  "contracts": [
+   "FrontRunningGasLab.sol:FrontRunningGasLab"
+  ],
+  "deployable": [
+   "FrontRunningGasLab.sol:FrontRunningGasLab"
+  ],
+  "abis": {
+   "FrontRunningGasLab.sol:FrontRunningGasLab": [
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "_baseFeeWei",
+       "type": "uint256"
+      },
+      {
+       "internalType": "uint256",
+       "name": "_gasIfSuccess",
+       "type": "uint256"
+      },
+      {
+       "internalType": "uint256",
+       "name": "_gasIfRevert",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "nonpayable",
+     "type": "constructor"
+    },
+    {
+     "anonymous": false,
+     "inputs": [
+      {
+       "indexed": false,
+       "internalType": "uint256",
+       "name": "position",
+       "type": "uint256"
+      },
+      {
+       "indexed": true,
+       "internalType": "address",
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "indexed": false,
+       "internalType": "bool",
+       "name": "success",
+       "type": "bool"
+      },
+      {
+       "indexed": false,
+       "internalType": "uint256",
+       "name": "gasUsed",
+       "type": "uint256"
+      },
+      {
+       "indexed": false,
+       "internalType": "uint256",
+       "name": "feeWei",
+       "type": "uint256"
+      },
+      {
+       "indexed": false,
+       "internalType": "string",
+       "name": "note",
+       "type": "string"
+      }
+     ],
+     "name": "BuyExecuted",
+     "type": "event"
+    },
+    {
+     "anonymous": false,
+     "inputs": [
+      {
+       "indexed": true,
+       "internalType": "address",
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "indexed": false,
+       "internalType": "uint256",
+       "name": "tipWei",
+       "type": "uint256"
+      },
+      {
+       "indexed": false,
+       "internalType": "uint256",
+       "name": "arrival",
+       "type": "uint256"
+      }
+     ],
+     "name": "BuySubmitted",
+     "type": "event"
+    },
+    {
+     "inputs": [],
+     "name": "baseFeeWei",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "buyer",
+     "outputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "designatedBuyer",
+     "outputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "gasUnits",
+       "type": "uint256"
+      },
+      {
+       "internalType": "uint256",
+       "name": "tipWei",
+       "type": "uint256"
+      }
+     ],
+     "name": "estimateFeeWei",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "gasIfRevert",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "gasIfSuccess",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "name": "lastBlock",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "position",
+       "type": "uint256"
+      },
+      {
+       "internalType": "address",
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "internalType": "uint256",
+       "name": "tipWei",
+       "type": "uint256"
+      },
+      {
+       "internalType": "bool",
+       "name": "success",
+       "type": "bool"
+      },
+      {
+       "internalType": "uint256",
+       "name": "gasUsed",
+       "type": "uint256"
+      },
+      {
+       "internalType": "uint256",
+       "name": "feeWei",
+       "type": "uint256"
+      },
+      {
+       "internalType": "string",
+       "name": "note",
+       "type": "string"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "lastBlockCount",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "mineBlock",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "name": "pending",
+     "outputs": [
+      {
+       "internalType": "address",
+       "name": "sender",
+       "type": "address"
+      },
+      {
+       "internalType": "uint256",
+       "name": "tipWei",
+       "type": "uint256"
+      },
+      {
+       "internalType": "uint256",
+       "name": "arrival",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "pendingCount",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "previewOrder",
+     "outputs": [
+      {
+       "internalType": "address[]",
+       "name": "senders",
+       "type": "address[]"
+      },
+      {
+       "internalType": "uint256[]",
+       "name": "tipsWei",
+       "type": "uint256[]"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "purchased",
+     "outputs": [
+      {
+       "internalType": "bool",
+       "name": "",
+       "type": "bool"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "resetMarket",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "seller",
+     "outputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "who",
+       "type": "address"
+      }
+     ],
+     "name": "setDesignatedBuyer",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "tipWei",
+       "type": "uint256"
+      }
+     ],
+     "name": "submitBuy",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "weiAmount",
+       "type": "uint256"
+      }
+     ],
+     "name": "toGwei",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "pure",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "tools": {
+  "slither": {
+   "tool": "slither",
+   "status": "ok",
+   "duration_s": 0.74,
+   "version": null,
+   "command": [
+    "slither",
+    "/work/FrontRunningGasLab.sol",
+    "--json",
+    "-",
+    "--disable-color"
+   ],
+   "raw_output": "e7979048d\", \"check\": \"immutable-states\", \"impact\": \"Optimization\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"variable\", \"name\": \"seller\", \"source_mapping\": {\"start\": 1868, \"length\": 21, \"filename_relative\": \"../work/FrontRunningGasLab.sol\", \"filename_absolute\": \"/work/FrontRunningGasLab.sol\", \"filename_short\": \"../work/FrontRunningGasLab.sol\", \"is_dependency\": false, \"lines\": [44], \"starting_column\": 5, \"ending_column\": 26}, \"type_specific_fields\": {\"parent\": {\"type\": \"contract\", \"name\": \"FrontRunningGasLab\", \"source_mapping\": {\"start\": 1364, \"length\": 6373, \"filename_relative\": \"../work/FrontRunningGasLab.sol\", \"filename_absolute\": \"/work/FrontRunningGasLab.sol\", \"filename_short\": \"../work/FrontRunningGasLab.sol\", \"is_dependency\": false, \"lines\": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201], \"starting_column\": 1, \"ending_column\": 2}}}}], \"description\": \"FrontRunningGasLab.seller (../work/FrontRunningGasLab.sol#44) should be immutable \\n\", \"markdown\": \"[FrontRunningGasLab.seller](../work/FrontRunningGasLab.sol#L44) should be immutable \\n\", \"first_markdown_element\": \"../work/FrontRunningGasLab.sol#L44\", \"id\": \"b346a71d40873d9a151eedd6a5686b6d53e21c3de230bd8414663e1ad0c71229\", \"check\": \"immutable-states\", \"impact\": \"Optimization\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"variable\", \"name\": \"gasIfSuccess\", \"source_mapping\": {\"start\": 2134, \"length\": 27, \"filename_relative\": \"../work/FrontRunningGasLab.sol\", \"filename_absolute\": \"/work/FrontRunningGasLab.sol\", \"filename_short\": \"../work/FrontRunningGasLab.sol\", \"is_dependency\": false, \"lines\": [50], \"starting_column\": 5, \"ending_column\": 32}, \"type_specific_fields\": {\"parent\": {\"type\": \"contract\", \"name\": \"FrontRunningGasLab\", \"source_mapping\": {\"start\": 1364, \"length\": 6373, \"filename_relative\": \"../work/FrontRunningGasLab.sol\", \"filename_absolute\": \"/work/FrontRunningGasLab.sol\", \"filename_short\": \"../work/FrontRunningGasLab.sol\", \"is_dependency\": false, \"lines\": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201], \"starting_column\": 1, \"ending_column\": 2}}}}], \"description\": \"FrontRunningGasLab.gasIfSuccess (../work/FrontRunningGasLab.sol#50) should be immutable \\n\", \"markdown\": \"[FrontRunningGasLab.gasIfSuccess](../work/FrontRunningGasLab.sol#L50) should be immutable \\n\", \"first_markdown_element\": \"../work/FrontRunningGasLab.sol#L50\", \"id\": \"e0e717751657dc4ba1d58f8129a01d2bd73c04975b7194d7c6fe41c3379417d5\", \"check\": \"immutable-states\", \"impact\": \"Optimization\", \"confidence\": \"High\"}]}}\n",
+   "message": "",
+   "findings": [
+    {
+     "title": "Access control: missing-zero-check",
+     "vuln_class": "access_control",
+     "file": "FrontRunningGasLab.sol",
+     "line": 159,
+     "contract": "FrontRunningGasLab",
+     "function": "setDesignatedBuyer",
+     "severity": 2,
+     "evidence": "FrontRunningGasLab.setDesignatedBuyer(address).who (../work/FrontRunningGasLab.sol#158) lacks a zero-check on :\n\t\t- designatedBuyer = who (../work/FrontRunningGasLab.sol#159)",
+     "tool": "slither",
+     "check": "missing-zero-check",
+     "exploit_backed": false
+    },
+    {
+     "title": "Denial of service: costly-loop",
+     "vuln_class": "denial_of_service",
+     "file": "FrontRunningGasLab.sol",
+     "line": 136,
+     "contract": "FrontRunningGasLab",
+     "function": "mineBlock",
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- purchased = true (../work/FrontRunningGasLab.sol#136)",
+     "tool": "slither",
+     "check": "costly-loop",
+     "exploit_backed": false
+    },
+    {
+     "title": "Denial of service: costly-loop",
+     "vuln_class": "denial_of_service",
+     "file": "FrontRunningGasLab.sol",
+     "line": 137,
+     "contract": "FrontRunningGasLab",
+     "function": "mineBlock",
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- buyer = t.sender (../work/FrontRunningGasLab.sol#137)",
+     "tool": "slither",
+     "check": "costly-loop",
+     "exploit_backed": false
+    },
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 2,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/FrontRunningGasLab.sol#2)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    },
+    {
+     "title": "cache-array-length",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 90,
+     "contract": "FrontRunningGasLab",
+     "function": "submitBuy",
+     "severity": 1,
+     "evidence": "Loop condition i < pending.length (../work/FrontRunningGasLab.sol#90) should use cached array length instead of referencing `length` member of the storage array.",
+     "tool": "slither",
+     "check": "cache-array-length",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 49,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.baseFeeWei (../work/FrontRunningGasLab.sol#49) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 51,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.gasIfRevert (../work/FrontRunningGasLab.sol#51) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 44,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.seller (../work/FrontRunningGasLab.sol#44) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 50,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.gasIfSuccess (../work/FrontRunningGasLab.sol#50) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  "mythril": {
+   "tool": "mythril",
+   "status": "ok",
+   "duration_s": 16.74,
+   "version": null,
+   "command": [
+    "myth",
+    "analyze",
+    "/work/FrontRunningGasLab.sol",
+    "-o",
+    "json",
+    "--execution-timeout",
+    "120",
+    "--max-depth",
+    "22"
+   ],
+   "raw_output": "{\"error\": null, \"issues\": [], \"success\": true}\n",
+   "message": "",
+   "findings": []
+  },
+  "echidna": {
+   "tool": "echidna",
+   "status": "ok",
+   "duration_s": 213.98,
+   "version": null,
+   "command": [
+    "echidna",
+    "/work/__SmartAuditHarness.sol",
+    "--contract",
+    "SmartAuditHarness",
+    "--config",
+    "/work/_sa/echidna.yaml",
+    "--format",
+    "json",
+    "--disable-slither"
+   ],
+   "raw_output": "8414\n[2026-12-11 19:57:15.69] [status] tests: 0/1, fuzzing: 12400/20000, values: [], cov: 0, corpus: 0, gas/s: 286418275\n[2026-12-11 19:57:18.69] [status] tests: 0/1, fuzzing: 12648/20000, values: [], cov: 0, corpus: 0, gas/s: 576268802\n[2026-12-11 19:57:21.70] [status] tests: 0/1, fuzzing: 12927/20000, values: [], cov: 0, corpus: 0, gas/s: 645331916\n[2026-12-11 19:57:24.79] [status] tests: 0/1, fuzzing: 13175/20000, values: [], cov: 0, corpus: 0, gas/s: 574342471\n[2026-12-11 19:57:27.89] [status] tests: 0/1, fuzzing: 13547/20000, values: [], cov: 0, corpus: 0, gas/s: 861447226\n[2026-12-11 19:57:30.89] [status] tests: 0/1, fuzzing: 13795/20000, values: [], cov: 0, corpus: 0, gas/s: 576951381\n[2026-12-11 19:57:33.89] [status] tests: 0/1, fuzzing: 14105/20000, values: [], cov: 0, corpus: 0, gas/s: 715114292\n[2026-12-11 19:57:37.00] [status] tests: 0/1, fuzzing: 14415/20000, values: [], cov: 0, corpus: 0, gas/s: 713727963\n[2026-12-11 19:57:40.19] [status] tests: 0/1, fuzzing: 14663/20000, values: [], cov: 0, corpus: 0, gas/s: 572377300\n[2026-12-11 19:57:44.51] [status] tests: 0/1, fuzzing: 14787/20000, values: [], cov: 0, corpus: 0, gas/s: 215028457\n[2026-12-11 19:57:47.61] [status] tests: 0/1, fuzzing: 15066/20000, values: [], cov: 0, corpus: 0, gas/s: 647105778\n[2026-12-11 19:57:50.70] [status] tests: 0/1, fuzzing: 15407/20000, values: [], cov: 0, corpus: 0, gas/s: 789119350\n[2026-12-11 19:57:53.70] [status] tests: 0/1, fuzzing: 15748/20000, values: [], cov: 0, corpus: 0, gas/s: 787947881\n[2026-12-11 19:57:56.78] [status] tests: 0/1, fuzzing: 16027/20000, values: [], cov: 0, corpus: 0, gas/s: 643017627\n[2026-12-11 19:57:59.79] [status] tests: 0/1, fuzzing: 16306/20000, values: [], cov: 0, corpus: 0, gas/s: 640925664\n[2026-12-11 19:58:03.30] [status] tests: 0/1, fuzzing: 16616/20000, values: [], cov: 0, corpus: 0, gas/s: 538808146\n[2026-12-11 19:58:06.39] [status] tests: 0/1, fuzzing: 16895/20000, values: [], cov: 0, corpus: 0, gas/s: 644006966\n[2026-12-11 19:58:09.40] [status] tests: 0/1, fuzzing: 17205/20000, values: [], cov: 0, corpus: 0, gas/s: 716565777\n[2026-12-11 19:58:12.50] [status] tests: 0/1, fuzzing: 17453/20000, values: [], cov: 0, corpus: 0, gas/s: 573020772\n[2026-12-11 19:58:15.51] [status] tests: 0/1, fuzzing: 17794/20000, values: [], cov: 0, corpus: 0, gas/s: 783197580\n[2026-12-11 19:58:19.00] [status] tests: 0/1, fuzzing: 18042/20000, values: [], cov: 0, corpus: 0, gas/s: 573359453\n[2026-12-11 19:58:22.01] [status] tests: 0/1, fuzzing: 18290/20000, values: [], cov: 0, corpus: 0, gas/s: 571372710\n[2026-12-11 19:58:25.08] [status] tests: 0/1, fuzzing: 18538/20000, values: [], cov: 0, corpus: 0, gas/s: 573893640\n[2026-12-11 19:58:28.09] [status] tests: 0/1, fuzzing: 18848/20000, values: [], cov: 0, corpus: 0, gas/s: 712352473\n[2026-12-11 19:58:31.10] [status] tests: 0/1, fuzzing: 19220/20000, values: [], cov: 0, corpus: 0, gas/s: 860193569\n[2026-12-11 19:58:34.21] [status] tests: 0/1, fuzzing: 19344/20000, values: [], cov: 0, corpus: 0, gas/s: 286091981\n[2026-12-11 19:58:37.21] [status] tests: 0/1, fuzzing: 19654/20000, values: [], cov: 0, corpus: 0, gas/s: 718204110\n[2026-12-11 19:58:39.00] [Worker 2] Test limit reached. Stopping.\n[2026-12-11 19:58:40.01] [Worker 1] Test limit reached. Stopping.\n[2026-12-11 19:58:40.09] [Worker 3] Test limit reached. Stopping.\n[2026-12-11 19:58:40.29] [status] tests: 0/1, fuzzing: 20057/20000, values: [], cov: 0, corpus: 0, gas/s: 930430672\n[2026-12-11 19:58:40.31] [Worker 0] Test limit reached. Stopping.\n[2026-12-11 19:58:40.31] [status] tests: 0/1, fuzzing: 20088/20000, values: [], cov: 0, corpus: 0, gas/s: 0\n{\"coverage\":{},\"error\":null,\"seed\":1,\"success\":true,\"tests\":[{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"fuzzing\",\"transactions\":null,\"type\":\"property\"}]}\n--- stderr ---\nWARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.\n",
+   "message": "Generated a harness with the properties: echidna_front_running_FrontRunningGasLab",
+   "findings": []
+  }
+ },
+ "merged": [
+  {
+   "id": "9f81786113a5",
+   "title": "Access control: missing-zero-check",
+   "vuln_class": "access_control",
+   "file": "FrontRunningGasLab.sol",
+   "line": 159,
+   "contract": "FrontRunningGasLab",
+   "function": "setDesignatedBuyer",
+   "severity": 2,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:missing-zero-check] FrontRunningGasLab.setDesignatedBuyer(address).who (../work/FrontRunningGasLab.sol#158) lacks a zero-check on :\n\t\t- designatedBuyer = who (../work/FrontRunningGasLab.sol#159)"
+   ],
+   "exploit_backed": false,
+   "score": 0.3,
+   "members": [
+    {
+     "title": "Access control: missing-zero-check",
+     "vuln_class": "access_control",
+     "file": "FrontRunningGasLab.sol",
+     "line": 159,
+     "contract": "FrontRunningGasLab",
+     "function": "setDesignatedBuyer",
+     "severity": 2,
+     "evidence": "FrontRunningGasLab.setDesignatedBuyer(address).who (../work/FrontRunningGasLab.sol#158) lacks a zero-check on :\n\t\t- designatedBuyer = who (../work/FrontRunningGasLab.sol#159)",
+     "tool": "slither",
+     "check": "missing-zero-check",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "932597e38e57",
+   "title": "solc-version",
+   "vuln_class": "other",
+   "file": "FrontRunningGasLab.sol",
+   "line": 2,
+   "contract": null,
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:solc-version] Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/FrontRunningGasLab.sol#2)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 2,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/FrontRunningGasLab.sol#2)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "c948c81c7efd",
+   "title": "immutable-states",
+   "vuln_class": "other",
+   "file": "FrontRunningGasLab.sol",
+   "line": 44,
+   "contract": "FrontRunningGasLab",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:immutable-states] FrontRunningGasLab.seller (../work/FrontRunningGasLab.sol#44) should be immutable"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 44,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.seller (../work/FrontRunningGasLab.sol#44) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "ddda168d2054",
+   "title": "immutable-states",
+   "vuln_class": "other",
+   "file": "FrontRunningGasLab.sol",
+   "line": 49,
+   "contract": "FrontRunningGasLab",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:immutable-states] FrontRunningGasLab.baseFeeWei (../work/FrontRunningGasLab.sol#49) should be immutable",
+    "[slither:immutable-states] FrontRunningGasLab.gasIfRevert (../work/FrontRunningGasLab.sol#51) should be immutable",
+    "[slither:immutable-states] FrontRunningGasLab.gasIfSuccess (../work/FrontRunningGasLab.sol#50) should be immutable"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 49,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.baseFeeWei (../work/FrontRunningGasLab.sol#49) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 51,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.gasIfRevert (../work/FrontRunningGasLab.sol#51) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 50,
+     "contract": "FrontRunningGasLab",
+     "function": null,
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.gasIfSuccess (../work/FrontRunningGasLab.sol#50) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "2344896742b8",
+   "title": "cache-array-length",
+   "vuln_class": "other",
+   "file": "FrontRunningGasLab.sol",
+   "line": 90,
+   "contract": "FrontRunningGasLab",
+   "function": "submitBuy",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:cache-array-length] Loop condition i < pending.length (../work/FrontRunningGasLab.sol#90) should use cached array length instead of referencing `length` member of the storage array."
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "cache-array-length",
+     "vuln_class": "other",
+     "file": "FrontRunningGasLab.sol",
+     "line": 90,
+     "contract": "FrontRunningGasLab",
+     "function": "submitBuy",
+     "severity": 1,
+     "evidence": "Loop condition i < pending.length (../work/FrontRunningGasLab.sol#90) should use cached array length instead of referencing `length` member of the storage array.",
+     "tool": "slither",
+     "check": "cache-array-length",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "0392a860c165",
+   "title": "Denial of service: costly-loop",
+   "vuln_class": "denial_of_service",
+   "file": "FrontRunningGasLab.sol",
+   "line": 136,
+   "contract": "FrontRunningGasLab",
+   "function": "mineBlock",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:costly-loop] FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- purchased = true (../work/FrontRunningGasLab.sol#136)",
+    "[slither:costly-loop] FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- buyer = t.sender (../work/FrontRunningGasLab.sol#137)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "Denial of service: costly-loop",
+     "vuln_class": "denial_of_service",
+     "file": "FrontRunningGasLab.sol",
+     "line": 136,
+     "contract": "FrontRunningGasLab",
+     "function": "mineBlock",
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- purchased = true (../work/FrontRunningGasLab.sol#136)",
+     "tool": "slither",
+     "check": "costly-loop",
+     "exploit_backed": false
+    },
+    {
+     "title": "Denial of service: costly-loop",
+     "vuln_class": "denial_of_service",
+     "file": "FrontRunningGasLab.sol",
+     "line": 137,
+     "contract": "FrontRunningGasLab",
+     "function": "mineBlock",
+     "severity": 1,
+     "evidence": "FrontRunningGasLab.mineBlock() (../work/FrontRunningGasLab.sol#120-149) has costly operations inside a loop:\n\t- buyer = t.sender (../work/FrontRunningGasLab.sol#137)",
+     "tool": "slither",
+     "check": "costly-loop",
+     "exploit_backed": false
+    }
+   ]
+  }
+ ]
+}

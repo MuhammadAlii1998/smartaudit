@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+crytic-export/
+.env
+*.gguf
+ml/artifacts/
+ml/data/
+test-results/
+playwright-report/
+apps/desktop/src-tauri/target/
+*.sqlite3
