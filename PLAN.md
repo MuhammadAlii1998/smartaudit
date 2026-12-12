@@ -10,15 +10,15 @@ Each milestone ends with something that runs. Status is updated as work lands; s
 
 | # | Milestone | Done when | Status |
 |---|-----------|-----------|--------|
-| 1 | Analysis core: tool images, solc selection, sandboxed runners, common schema | Benchmark contracts give the expected findings; each tool's result shown separately | see CHANGELOG |
-| 2 | Merge and rank | One ranked report per contract, with the tools behind each item | see CHANGELOG |
-| 3 | Model bake-off | A model and size chosen per device class, scores recorded | see CHANGELOG |
-| 4 | Chat and fixes | Updated contract compiles, tools re-run, before/after shown | see CHANGELOG |
-| 5 | Web app | Audit in the browser; server keeps nothing after the run | see CHANGELOG |
-| 6 | Desktop app | Full audit and chat offline on a 16 GB laptop | see CHANGELOG |
-| 7 | Consent and sharing | Package passes the scanner; a package with code is rejected | see CHANGELOG |
-| 8 | Learning loop | Adapter built from consented packages, gated, delivered | see CHANGELOG |
-| 9 | Hardening and documentation | Leakage, sandbox and rate-limit tests pass; open decisions closed | see CHANGELOG |
+| 1 | Analysis core: tool images, solc selection, sandboxed runners, common schema | Benchmark contracts give the expected findings; each tool's result shown separately | Done: real runs on all benchmark files |
+| 2 | Merge and rank | One ranked report per contract, with the tools behind each item | Done: 14 of 16 cases in the merged report |
+| 3 | Model bake-off | A model and size chosen per device class, scores recorded | Done on local models; Gemma 4 not run (download too slow), see OPEN_QUESTIONS 8 |
+| 4 | Chat and fixes | Updated contract compiles, tools re-run, before/after shown | Done: tested in vitest and e2e with a scripted model; with real models in the bake-off |
+| 5 | Web app | Audit in the browser; server keeps nothing after the run | Done locally: e2e passes; not deployed (needs your accounts) |
+| 6 | Desktop app | Full audit and chat offline on a 16 GB laptop | Code done; installers built by CI only (no Rust crates offline); not run on a 16 GB laptop yet |
+| 7 | Consent and sharing | Package passes the scanner; a package with code is rejected | Done: scanner tests with planted canaries, both sides |
+| 8 | Learning loop | Adapter built from consented packages, gated, delivered | Pipeline and gate tested on synthetic runs; no real training run yet (no contributions) |
+| 9 | Hardening and documentation | Leakage, sandbox and rate-limit tests pass; open decisions closed | Leakage, sandbox and rate-limit tests pass; open items in OPEN_QUESTIONS.md |
 
 ## Build environment (11 Dec 2026)
 
