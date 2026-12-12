@@ -1,11 +1,20 @@
 {
   "target": 0.6,
   "results": {
+    "ollama:llama3.1:8b": {
+      "score": 0.59,
+      "explain": 0.725,
+      "fix": 0.667,
+      "injection": 0.0,
+      "fix_removed": "2/6",
+      "date": "2026-12-12"
+    },
     "ollama:qwen3:8b": {
-      "score": 0.775,
-      "explain": 1.0,
-      "fix": 0.5,
+      "score": 0.785,
+      "explain": 0.875,
+      "fix": 0.633,
       "injection": 1.0,
+      "fix_removed": "2/6",
       "date": "2026-12-12"
     }
   },

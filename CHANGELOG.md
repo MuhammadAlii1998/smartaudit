@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-wip.3 (12 Dec 2026)
+
+- Model bake-off run on the two local models: qwen3:8b 0.785 (passes the injection test),
+  llama3.1:8b 0.59 (fails it). Fixes removed the vulnerability in 2 of 6 detected cases for both.
+  Scoring now ignores fixes for cases no tool detects and requires the injection test (D43). Try:
+  `.venv/bin/python ml/bakeoff/bakeoff.py --rescore`.
+
 ## 0.1.0-wip.2 (12 Dec 2026)
 
 - Golden benchmark recorded with all three tools (`benchmarks/golden/RESULTS.md`): the merged report

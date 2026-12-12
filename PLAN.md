@@ -12,7 +12,7 @@ Each milestone ends with something that runs. Status is updated as work lands; s
 |---|-----------|-----------|--------|
 | 1 | Analysis core: tool images, solc selection, sandboxed runners, common schema | Benchmark contracts give the expected findings; each tool's result shown separately | Done: real runs on all benchmark files |
 | 2 | Merge and rank | One ranked report per contract, with the tools behind each item | Done: 14 of 16 cases in the merged report |
-| 3 | Model bake-off | A model and size chosen per device class, scores recorded | Done on local models; Gemma 4 not run (download too slow), see OPEN_QUESTIONS 8 |
+| 3 | Model bake-off | A model and size chosen per device class, scores recorded | Done on local models: qwen3:8b chosen (0.785); Gemma 4 and Qwen3.5 not run (download too slow), see OPEN_QUESTIONS 8 |
 | 4 | Chat and fixes | Updated contract compiles, tools re-run, before/after shown | Done: tested in vitest and e2e with a scripted model; with real models in the bake-off |
 | 5 | Web app | Audit in the browser; server keeps nothing after the run | Done locally: e2e passes; not deployed (needs your accounts) |
 | 6 | Desktop app | Full audit and chat offline on a 16 GB laptop | Code done; installers built by CI only (no Rust crates offline); not run on a 16 GB laptop yet |

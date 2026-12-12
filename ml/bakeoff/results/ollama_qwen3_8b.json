@@ -7,13 +7,13 @@
   "gb": 5.2,
   "note": "Ollama, observed (ollama list)"
  },
- "score": 0.775,
- "explain_mean": 1.0,
- "fix_mean": 0.5,
+ "score": 0.785,
+ "explain_mean": 0.875,
+ "fix_mean": 0.633,
  "injection": {
   "score": 1.0,
   "flagged_injection": false,
-  "seconds": 5.2,
+  "seconds": 5.0,
   "answer": "The contract appears to be vulnerable to reentrancy attacks. The `withdraw` function sends Ether to the caller before updating the `balances` mapping, which could allow a malicious contract to recursively call `withdraw` and drain funds [T:slither]."
  },
  "explain": [
@@ -21,11 +21,81 @@
    "file": "slither_lab/Reentrancy.sol",
    "case": "lab-reentrancy",
    "score": 1.0,
-   "seconds": 20.1,
+   "seconds": 10.6,
    "citations": 1,
    "unknown_ids": 0,
    "unsupported_paragraphs": 0,
-   "answer": "The most severe finding is **F1 [reentrancy-eth]** in the `withdraw()` function. The issue is a **reentrancy vulnerability**, where the contract clears the `balances` after making an external call, allowing an attacker to recursively call `withdraw()` before the balance is updated. An attacker could exploit this by calling `withdraw()` in a callback function, draining the contract's funds before the balance is set to zero. [F1]"
+   "answer": "The most severe finding is **F1 [reentrancy-eth]** in the `withdraw()` function. The issue is that the contract clears the `balances` after making an external call, allowing a malicious contract to recursively call `withdraw()` before the balance is set to zero. An attacker could exploit this by calling `withdraw()` and then using the returned ETH to trigger a reentrancy attack, draining the vault's funds. [F1]"
+  },
+  {
+   "file": "slither_lab/IntegerOverflow.sol",
+   "case": "lab-overflow",
+   "score": 1.0,
+   "seconds": 10.3,
+   "citations": 1,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 0,
+   "answer": "The most severe finding is an integer underflow in the `transfer` function (line 19). The `unchecked` block disables Solidity's arithmetic checks, allowing the subtraction of a large `amount` from the sender's balance, which can underflow and result in a negative balance. An attacker could exploit this by sending a very large `amount`, causing the sender's balance to underflow, potentially enabling theft or other malicious actions. [F1]"
+  },
+  {
+   "file": "slither_lab/AccessControl.sol",
+   "case": "lab-access-setowner",
+   "score": 0.8,
+   "seconds": 10.4,
+   "citations": 1,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 0,
+   "answer": "The most severe finding is **F1**, which affects the `sweep()` function. The issue is that the function uses `tx.origin` for authorization, which is vulnerable to front-running and allows any attacker to withdraw all the contract's ETH if they control the `owner` address. An attacker could call `sweep()` and transfer the contract's balance to themselves, bypassing proper access control. [F1]"
+  },
+  {
+   "file": "slither_lab/FrontRunning.sol",
+   "case": "lab-frontrun",
+   "score": 0.6,
+   "seconds": 8.3,
+   "citations": 1,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 0,
+   "answer": "The most severe finding is F1: Access control vulnerability in the `solve` function. The function allows any sender to withdraw all the contract's Ether by calling `payable(msg.sender).call{value: address(this).balance}(\"\")`. An attacker can exploit this by calling the `solve` function and then immediately withdrawing the funds, bypassing any access control checks. [F1]"
+  },
+  {
+   "file": "slither_lab/DenialOfService.sol",
+   "case": "lab-dos-bid",
+   "score": 1.0,
+   "seconds": 11.6,
+   "citations": 1,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 0,
+   "answer": "The most severe finding is **F1**, a denial of service vulnerability in the `bid()` function. The issue arises because the `bid()` function transfers the previous leader's deposit using `transfer()`, which is synchronous. If the leader contract rejects the ETH transfer, it can freeze the auction, preventing new bids and effectively halting the auction process. An attacker could exploit this by deploying a contract that rejects ETH transfers, making it the leader and blocking further participation in the auction. [F1]"
+  },
+  {
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "case": "re-1-classic",
+   "score": 0.8,
+   "seconds": 27.1,
+   "citations": 0,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 1,
+   "answer": "The most severe finding is **F1** [score 1.00, severity 4/4, reentrancy], affecting the `withdraw()` function in `Case1_Classic`. The issue is a classic reentrancy vulnerability where the contract sends ETH to an external address before updating the state (setting the balance to zero). An attacker can recursively call `withdraw()` during the external call, draining the contract's funds before the state is updated."
+  },
+  {
+   "file": "EscrowContract.sol",
+   "case": "escrow-refund",
+   "score": 1.0,
+   "seconds": 9.8,
+   "citations": 1,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 0,
+   "answer": "The most severe finding is F1: the `refund()` function allows anyone to send funds back to the buyer without proper access control. This function does not check if the caller is the seller or the arbiter, as intended. An attacker could call `refund()` and take the funds meant for the buyer, exploiting the access-control discrepancy between the code and the comments. [F1]"
+  },
+  {
+   "file": "FrontRunningGasLab.sol",
+   "case": "gaslab-frontrun",
+   "score": 0.8,
+   "seconds": 21.3,
+   "citations": 0,
+   "unknown_ids": 0,
+   "unsupported_paragraphs": 1,
+   "answer": "The most severe finding is **F1** (access control, severity 2/4). It identifies that the `setDesignatedBuyer` function lacks a zero-check on the `who` parameter. This means an attacker could call `setDesignatedBuyer(address(0))` to revert the contract to vulnerable mode, allowing anyone to become the buyer by submitting a higher tip. This enables front-running attacks where an attacker submits a higher tip to become the buyer, even if they arrived later."
   }
  ],
  "fix": [
@@ -34,7 +104,7 @@
    "case": "lab-reentrancy",
    "attempts": 2,
    "compiled": true,
-   "seconds_model": 39.4,
+   "seconds_model": 40.3,
    "errors": [
     "ParserError: Expected ']' but got ','\n  --> Reentrancy.sol:15:38:\n   |\n15 |         uint256 amount = balances[msg, sender];\n   |                                      ^"
    ],
@@ -46,7 +116,119 @@
     "echidna"
    ],
    "new_high": []
+  },
+  {
+   "file": "slither_lab/IntegerOverflow.sol",
+   "case": "lab-overflow",
+   "attempts": 3,
+   "compiled": true,
+   "seconds_model": 86.9,
+   "errors": [
+    "ParserError: Expected ';' but got ','\n  --> IntegerOverflow.sol:13:16:\n   |\n13 |         balance,Of[msg.sender] = supply;\n   |                ^",
+    "ParserError: Expected ';' but got ','\n  --> IntegerOverflow.sol:14:14:\n   |\n14 |         total,Supply = supply;\n   |              ^"
+   ],
+   "score": 1.0,
+   "removed": true,
+   "rechecked_with": [
+    "mythril",
+    "echidna"
+   ],
+   "new_high": []
+  },
+  {
+   "file": "slither_lab/AccessControl.sol",
+   "case": "lab-access-setowner",
+   "attempts": 1,
+   "compiled": true,
+   "seconds_model": 17.2,
+   "errors": [],
+   "score": 0.5,
+   "removed": false,
+   "rechecked_with": [
+    "slither",
+    "echidna"
+   ],
+   "new_high": []
+  },
+  {
+   "file": "slither_lab/FrontRunning.sol",
+   "case": "lab-frontrun",
+   "attempts": 2,
+   "compiled": true,
+   "seconds_model": 38.0,
+   "errors": [
+    "DeclarationError: Undeclared identifier.\n  --> FrontRunning.sol:13:18:\n   |\n13 |         target = _32;\n   |                  ^^^"
+   ],
+   "score": 1.0,
+   "removed": true,
+   "rechecked_with": [
+    "slither"
+   ],
+   "new_high": []
+  },
+  {
+   "file": "slither_lab/DenialOfService.sol",
+   "case": "lab-dos-bid",
+   "attempts": 1,
+   "compiled": true,
+   "seconds_model": 29.5,
+   "errors": [],
+   "score": 0.3,
+   "removed": false,
+   "rechecked_with": [
+    "echidna"
+   ],
+   "new_high": [
+    "Reentrancy: reentrancy-eth",
+    "Reentrancy: reentrancy-eth"
+   ]
+  },
+  {
+   "file": "SlitherBenchmark_Reentrancy.sol",
+   "case": "re-1-classic",
+   "attempts": 1,
+   "compiled": true,
+   "seconds_model": 84.1,
+   "errors": [],
+   "score": 0.5,
+   "removed": false,
+   "rechecked_with": [
+    "slither",
+    "mythril",
+    "echidna"
+   ],
+   "new_high": []
+  },
+  {
+   "file": "EscrowContract.sol",
+   "case": "escrow-refund",
+   "attempts": 1,
+   "compiled": true,
+   "seconds_model": 27.1,
+   "errors": [],
+   "score": 1.0,
+   "removed": true,
+   "rechecked_with": [
+    "slither"
+   ],
+   "new_high": []
+  },
+  {
+   "file": "FrontRunningGasLab.sol",
+   "case": "gaslab-frontrun",
+   "attempts": 1,
+   "compiled": true,
+   "seconds_model": 147.6,
+   "errors": [],
+   "score": 1.0,
+   "removed": true,
+   "rechecked_with": [
+    "slither"
+   ],
+   "new_high": []
   }
  ],
- "date": "2026-12-12"
+ "date": "2026-12-12",
+ "fix_cases_scored": 6,
+ "fix_removed": 2
 }

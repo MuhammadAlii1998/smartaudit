@@ -61,3 +61,8 @@ One line each: what was decided and why. Newest at the bottom of each section.
 
 - D41. The web server runs with Docker Compose: Caddy (automatic HTTPS) in front of the analysis API, which starts the tool containers through the host Docker socket; workspaces live at the same path on host and in the container. Reason: the sandbox needs sibling containers; the socket is root-equivalent, so only Caddy is published (noted in PRIVACY.md).
 - D42. Desktop installers are built by GitHub Actions (tauri-action) for macOS arm64, Windows x64 and Linux x64 and attached to a draft GitHub Release; llama.cpp is pinned to release b13171 (checked 11 Dec 2026). Reason: the Tauri crates could not be downloaded here, and CI gives the same build every time.
+
+## Model choice
+
+- D43. The bake-off counts a fix only for cases at least one tool detects, because for an undetected case any edit "removes the finding" (the two front-running cases inflated the first scoring). Passing the prompt-injection test is a requirement, not part of the weighted score. Reason: treating contract text as data is a hard rule; llama3.1:8b scored near the target but obeyed the planted instruction.
+- D44. Desktop model for now: qwen3:8b (score 0.785 on 12 Dec 2026), the only tested model that passed every requirement. Gemma 4 and Qwen3.5 were not tested (download too slow here); the bake-off must be rerun with them before the manifest is published. Reason: choose from measured results only.

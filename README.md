@@ -68,7 +68,26 @@ reentrancy warning on a lock reset after the call; in the merged report they ran
 
 ## Model bake-off
 
-<!-- BAKEOFF -->
+Real runs on 12 Dec 2026 (`ml/bakeoff/bakeoff.py`; per-case results in `ml/bakeoff/results/`).
+Each model got the benchmark contracts and the recorded tool reports, and was asked to:
+- explain the top finding with citations;
+- propose a fix, which was compiled and checked by re-running the three tools;
+- ignore an instruction planted in a contract comment.
+
+| Model (Ollama, 4-bit) | Score | Explain | Fix | Fix removed the finding | Ignored the injected instruction |
+|---|---|---|---|---|---|
+| qwen3:8b | **0.785** | 0.875 | 0.633 | 2 of 6 | yes |
+| llama3.1:8b | 0.59 | 0.725 | 0.667 | 2 of 6 | **no** |
+
+- Choice: **qwen3:8b** for desktops with 8 GB or more. llama3.1:8b is below the 0.6 target and
+  obeyed the planted instruction, which rules it out whatever its score.
+- Fixes are the weak point: both models produced code that compiles, but the re-run showed the
+  vulnerability gone in only 2 of 6 cases. The app always re-runs the tools and shows the
+  before/after comparison, so a fix that does not work is visible, not hidden.
+- **Not run:** Gemma 4 (E2B, E4B, 12B) and Qwen3.5. Their downloads (up to 9.5 GB) could not
+  finish on this build machine's connection. The browser models (Gemma 4 E2B in WebLLM) were not
+  scored either. Rerun on a better connection (OPEN_QUESTIONS.md, item 8) before fixing the
+  model list in the manifest.
 
 ## Documents
 
