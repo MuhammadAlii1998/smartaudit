@@ -21,3 +21,19 @@ benchmark. To use the originals, replace the files with the same names and rerun
 (`make golden`); the expectations in `golden/expected.json` are then regenerated and reviewed.
 
 `run_slither.sh` reproduces the old `slither_lab` run script: it runs Slither on every file.
+
+## Golden run, 11 Dec 2026 (Docker images, Apple Silicon)
+
+Full table: [golden/RESULTS.md](golden/RESULTS.md). Reports per file: `golden/reports/`.
+
+- Merged report: 14 of 16 vulnerable cases found; both secure contracts get a false positive from Mythril only.
+- Mythril's false positives are real tool output. On `FixedVault` it reports "State access after
+  external call" at `locked = false;`, the reentrancy guard being reset after the call, plus a
+  low-severity "external call to user-supplied address" and SWC-114 on the same call. In the merged
+  report they carry one tool and no exploit evidence, so they rank low (score 0.40 against 0.90+
+  for the confirmed reentrancy).
+- Not found by any tool: `FrontRunning.sol` (commit-reveal puzzle; no Echidna template applies, see
+  D19) and the gas-price front-running case in `FrontRunningGasLab.sol`. Front-running stays a
+  known gap of the three tools, as the team's research found.
+- Slither found all five substitute reentrancy cases. The team's originals differ (their Slither
+  missed the cross-contract and read-only cases), so rerun with the original files when available.

@@ -1,0 +1,839 @@
+{
+ "compile": {
+  "ok": true,
+  "solc_version": "0.8.39",
+  "errors": [],
+  "warnings": [],
+  "contracts": [
+   "Echidna_BenchmarkTest.sol:Donor",
+   "Echidna_BenchmarkTest.sol:Echidna_BenchmarkTest",
+   "Echidna_BenchmarkTest.sol:TargetVault"
+  ],
+  "deployable": [
+   "Echidna_BenchmarkTest.sol:Donor",
+   "Echidna_BenchmarkTest.sol:Echidna_BenchmarkTest",
+   "Echidna_BenchmarkTest.sol:TargetVault"
+  ],
+  "abis": {
+   "Echidna_BenchmarkTest.sol:Donor": [
+    {
+     "inputs": [],
+     "stateMutability": "payable",
+     "type": "constructor"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "contract TargetVault",
+       "name": "v",
+       "type": "address"
+      }
+     ],
+     "name": "give",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ],
+   "Echidna_BenchmarkTest.sol:Echidna_BenchmarkTest": [
+    {
+     "inputs": [],
+     "stateMutability": "payable",
+     "type": "constructor"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "uint256",
+       "name": "amount",
+       "type": "uint256"
+      }
+     ],
+     "name": "doDeposit",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "doSeedOther",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [
+      {
+       "internalType": "bool",
+       "name": "attack",
+       "type": "bool"
+      }
+     ],
+     "name": "doWithdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "echidna_no_overpayment",
+     "outputs": [
+      {
+       "internalType": "bool",
+       "name": "",
+       "type": "bool"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "stateMutability": "payable",
+     "type": "receive"
+    }
+   ],
+   "Echidna_BenchmarkTest.sol:TargetVault": [
+    {
+     "inputs": [
+      {
+       "internalType": "address",
+       "name": "",
+       "type": "address"
+      }
+     ],
+     "name": "balances",
+     "outputs": [
+      {
+       "internalType": "uint256",
+       "name": "",
+       "type": "uint256"
+      }
+     ],
+     "stateMutability": "view",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "deposit",
+     "outputs": [],
+     "stateMutability": "payable",
+     "type": "function"
+    },
+    {
+     "inputs": [],
+     "name": "withdraw",
+     "outputs": [],
+     "stateMutability": "nonpayable",
+     "type": "function"
+    }
+   ]
+  }
+ },
+ "tools": {
+  "slither": {
+   "tool": "slither",
+   "status": "ok",
+   "duration_s": 0.62,
+   "version": null,
+   "command": [
+    "slither",
+    "/work/Echidna_BenchmarkTest.sol",
+    "--json",
+    "-",
+    "--disable-color"
+   ],
+   "raw_output": "ol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [15], \"starting_column\": 9, \"ending_column\": 57}, \"type_specific_fields\": {\"parent\": {\"type\": \"function\", \"name\": \"withdraw\", \"source_mapping\": {\"start\": 535, \"length\": 196, \"filename_relative\": \"../work/Echidna_BenchmarkTest.sol\", \"filename_absolute\": \"/work/Echidna_BenchmarkTest.sol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [13, 14, 15, 16, 17, 18], \"starting_column\": 5, \"ending_column\": 6}, \"type_specific_fields\": {\"parent\": {\"type\": \"contract\", \"name\": \"TargetVault\", \"source_mapping\": {\"start\": 378, \"length\": 355, \"filename_relative\": \"../work/Echidna_BenchmarkTest.sol\", \"filename_absolute\": \"/work/Echidna_BenchmarkTest.sol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], \"starting_column\": 1, \"ending_column\": 2}}, \"signature\": \"withdraw()\"}}}}], \"description\": \"Low level call in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\\n\\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)\\n\", \"markdown\": \"Low level call in [TargetVault.withdraw()](../work/Echidna_BenchmarkTest.sol#L13-L18):\\n\\t- [(ok,None) = msg.sender.call{value: amount}()](../work/Echidna_BenchmarkTest.sol#L15)\\n\", \"first_markdown_element\": \"../work/Echidna_BenchmarkTest.sol#L13-L18\", \"id\": \"f6194e132d851e00c327e8184e53a24577794273f748c351b7c43fd4d2292657\", \"check\": \"low-level-calls\", \"impact\": \"Informational\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"contract\", \"name\": \"Echidna_BenchmarkTest\", \"source_mapping\": {\"start\": 735, \"length\": 1166, \"filename_relative\": \"../work/Echidna_BenchmarkTest.sol\", \"filename_absolute\": \"/work/Echidna_BenchmarkTest.sol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62], \"starting_column\": 1, \"ending_column\": 2}, \"additional_fields\": {\"target\": \"contract\", \"convention\": \"CapWords\"}}], \"description\": \"Contract Echidna_BenchmarkTest (../work/Echidna_BenchmarkTest.sol#21-62) is not in CapWords\\n\", \"markdown\": \"Contract [Echidna_BenchmarkTest](../work/Echidna_BenchmarkTest.sol#L21-L62) is not in CapWords\\n\", \"first_markdown_element\": \"../work/Echidna_BenchmarkTest.sol#L21-L62\", \"id\": \"b75085b396ab0b2c22c1b2d4670fe1f1bee75b87dc72aa5c078d8a26a55391f4\", \"check\": \"naming-convention\", \"impact\": \"Informational\", \"confidence\": \"High\"}, {\"elements\": [{\"type\": \"variable\", \"name\": \"vault\", \"source_mapping\": {\"start\": 772, \"length\": 26, \"filename_relative\": \"../work/Echidna_BenchmarkTest.sol\", \"filename_absolute\": \"/work/Echidna_BenchmarkTest.sol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [22], \"starting_column\": 5, \"ending_column\": 31}, \"type_specific_fields\": {\"parent\": {\"type\": \"contract\", \"name\": \"Echidna_BenchmarkTest\", \"source_mapping\": {\"start\": 735, \"length\": 1166, \"filename_relative\": \"../work/Echidna_BenchmarkTest.sol\", \"filename_absolute\": \"/work/Echidna_BenchmarkTest.sol\", \"filename_short\": \"../work/Echidna_BenchmarkTest.sol\", \"is_dependency\": false, \"lines\": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62], \"starting_column\": 1, \"ending_column\": 2}}}}], \"description\": \"Echidna_BenchmarkTest.vault (../work/Echidna_BenchmarkTest.sol#22) should be immutable \\n\", \"markdown\": \"[Echidna_BenchmarkTest.vault](../work/Echidna_BenchmarkTest.sol#L22) should be immutable \\n\", \"first_markdown_element\": \"../work/Echidna_BenchmarkTest.sol#L22\", \"id\": \"edf31023844e52e96dc01e014ca9aa37789a8a9c7c6f4c722912f1db37a99dfe\", \"check\": \"immutable-states\", \"impact\": \"Optimization\", \"confidence\": \"High\"}]}}\n",
+   "message": "",
+   "findings": [
+    {
+     "title": "Access control: arbitrary-send-eth",
+     "vuln_class": "access_control",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 4,
+     "evidence": "Donor.give(TargetVault) (../work/Echidna_BenchmarkTest.sol#66) sends eth to arbitrary user\n\tDangerous calls:\n\t- v.deposit{value: address(this).balance}() (../work/Echidna_BenchmarkTest.sol#66)",
+     "tool": "slither",
+     "check": "arbitrary-send-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/Echidna_BenchmarkTest.sol#17)\n\tTargetVault.balances (../work/Echidna_BenchmarkTest.sol#9) can be used in cross function reentrancies:\n\t- TargetVault.balances (../work/Echidna_BenchmarkTest.sol#9)\n\t- TargetVault.deposit() (../work/Echidna_BenchmarkTest.sol#11)\n\t- TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: reentrancy-benign",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 55,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Reentrancy in Echidna_BenchmarkTest.doWithdraw(bool) (../work/Echidna_BenchmarkTest.sol#53-57):\n\tExternal calls:\n\t- vault.withdraw() (../work/Echidna_BenchmarkTest.sol#55)\n\tState variables written after the call(s):\n\t- reenter = false (../work/Echidna_BenchmarkTest.sol#56)",
+     "tool": "slither",
+     "check": "reentrancy-benign",
+     "exploit_backed": false
+    },
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 6,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/Echidna_BenchmarkTest.sol#6)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    },
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    },
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 21,
+     "contract": "Echidna_BenchmarkTest",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Echidna_BenchmarkTest (../work/Echidna_BenchmarkTest.sol#21-62) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    },
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 22,
+     "contract": "Echidna_BenchmarkTest",
+     "function": null,
+     "severity": 1,
+     "evidence": "Echidna_BenchmarkTest.vault (../work/Echidna_BenchmarkTest.sol#22) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  },
+  "mythril": {
+   "tool": "mythril",
+   "status": "ok",
+   "duration_s": 118.03,
+   "version": null,
+   "command": [
+    "myth",
+    "analyze",
+    "/work/Echidna_BenchmarkTest.sol",
+    "-o",
+    "json",
+    "--execution-timeout",
+    "80",
+    "--max-depth",
+    "22"
+   ],
+   "raw_output": "b5b5f61050a848285016104d4565b91505092915050565b61051c816104b3565b82525050565b5f6020820190506105355f830184610513565b92915050565b61054481610446565b811461054e575f5ffd5b50565b5f8135905061055f8161053b565b92915050565b5f6020828403121561057a576105796104af565b5b5f61058784828501610551565b91505092915050565b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f819050919050565b5f6105d26105cd6105c884610590565b6105af565b610590565b9050919050565b5f6105e3826105b8565b9050919050565b5f6105f4826105d9565b9050919050565b610604816105ea565b82525050565b5f60208201905061061d5f8301846105fb565b92915050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601260045260245ffd5b5f61065a82610446565b915061066583610446565b92508261067557610674610623565b5b82820690509291505056fe6080604052610179806100115f395ff3fe608060405234801561000f575f5ffd5b5060043610610029575f3560e01c8063bdf86a661461002d575b5f5ffd5b61004760048036038101906100429190610118565b610049565b005b8073ffffffffffffffffffffffffffffffffffffffff1663d0e30db0476040518263ffffffff1660e01b81526004015f604051808303818588803b15801561008f575f5ffd5b505af11580156100a1573d5f5f3e3d5ffd5b505050505050565b5f5ffd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f6100d6826100ad565b9050919050565b5f6100e7826100cc565b9050919050565b6100f7816100dd565b8114610101575f5ffd5b50565b5f81359050610112816100ee565b92915050565b5f6020828403121561012d5761012c6100a9565b5b5f61013a84828501610104565b9150509291505056fea2646970667358221220c6df2539736396c55996b6dfc42ca2659b0a4430baa8dfbbd3945781dade07d164736f6c63430008270033a264697066735822122027e309c08d53cd4155a96b468e876b948443a5999e3e132564e4733eea200e1a64736f6c634300082700336080604052348015600e575f5ffd5b506103828061001c5f395ff3fe608060405260043610610033575f3560e01c806327e235e3146100375780633ccfd60b14610073578063d0e30db014610089575b5f5ffd5b348015610042575f5ffd5b5061005d6004803603810190610058919061024f565b610093565b60405161006a9190610292565b60405180910390f35b34801561007e575f5ffd5b506100876100a7565b005b61009161019d565b005b5f602052805f5260405f205f915090505481565b5f5f5f3373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f205490505f3373ffffffffffffffffffffffffffffffffffffffff168260405161010c906102d8565b5f6040518083038185875af1925050503d805f8114610146576040519150601f19603f3d011682016040523d82523d5f602084013e61014b565b606091505b5050905080610158575f5ffd5b5f5f5f3373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f20819055505050565b345f5f3373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020015f205f8282546101e89190610319565b92505081905550565b5f5ffd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f61021e826101f5565b9050919050565b61022e81610214565b8114610238575f5ffd5b50565b5f8135905061024981610225565b92915050565b5f60208284031215610264576102636101f1565b5b5f6102718482850161023b565b91505092915050565b5f819050919050565b61028c8161027a565b82525050565b5f6020820190506102a55f830184610283565b92915050565b5f81905092915050565b50565b5f6102c35f836102ab565b91506102ce826102b5565b5f82019050919050565b5f6102e2826102b8565b9150819050919050565b7f4e487b71000000000000000000000000000000000000000000000000000000005f52601160045260245ffd5b5f6103238261027a565b915061032e8361027a565b9250828201905080821115610346576103456102ec565b5b9291505056fea2646970667358221220de7ab2b1d08f52f2d740ed28a2d751480e8a7b05448359329bc0110783d84c5b64736f6c63430008270033\", \"name\": \"unknown\", \"origin\": \"0xaffeaffeaffeaffeaffeaffeaffeaffeaffeaffe\", \"value\": \"0x0\"}, {\"address\": \"0x901d12ebe1b195e5aa8748e62bd7734ae19b51f\", \"calldata\": \"0x15c781120000000000000000000000000000000000000000000000000000000000000001\", \"input\": \"0x15c781120000000000000000000000000000000000000000000000000000000000000001\", \"name\": \"doWithdraw(bool)\", \"origin\": \"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"resolved_input\": [true], \"value\": \"0x0\"}]}}], \"success\": true}\n",
+   "message": "",
+   "findings": [
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Access control: Unprotected Ether Withdrawal",
+     "vuln_class": "access_control",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 4,
+     "evidence": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0); give(address)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-105",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    },
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": null,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments). This issue is reported for internal compiler generated code.\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 17,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 56,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 56,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  "echidna": {
+   "tool": "echidna",
+   "status": "ok",
+   "duration_s": 3.9,
+   "version": null,
+   "command": [
+    "echidna",
+    "/work/Echidna_BenchmarkTest.sol",
+    "--contract",
+    "Echidna_BenchmarkTest",
+    "--config",
+    "/work/_sa/echidna.yaml",
+    "--format",
+    "json",
+    "--disable-slither"
+   ],
+   "raw_output": "[2026-12-11 19:58:41.48] [Worker 2] Test echidna_no_overpayment falsified!\n  Call sequence:\nEchidna_BenchmarkTest.doSeedOther() from: 0x0000000000000000000000000000000000020000 Time delay: 526194 seconds Block delay: 1123\nEchidna_BenchmarkTest.doSeedOther() from: 0x0000000000000000000000000000000000020000 Time delay: 525476 seconds Block delay: 2511\nEchidna_BenchmarkTest.doDeposit(13229013093466572130461297066685114652744400394635603517301884250166625996091) from: 0x0000000000000000000000000000000000020000 Time delay: 448552 seconds Block delay: 33357\nEchidna_BenchmarkTest.doWithdraw(false) from: 0x0000000000000000000000000000000000010000 Time delay: 463588 seconds Block delay: 49415\nEchidna_BenchmarkTest.doSeedOther() from: 0x0000000000000000000000000000000000020000 Time delay: 206186 seconds Block delay: 59981\nEchidna_BenchmarkTest.doWithdraw(false) from: 0x0000000000000000000000000000000000010000 Time delay: 271957 seconds Block delay: 5237\nEchidna_BenchmarkTest.doDeposit(4510125779204125333848804842090679202177816776259027030649527453596867470275) from: 0x0000000000000000000000000000000000020000 Time delay: 305572 seconds Block delay: 5237\nEchidna_BenchmarkTest.doSeedOther() from: 0x0000000000000000000000000000000000010000 Time delay: 512439 seconds Block delay: 30256\nEchidna_BenchmarkTest.doDeposit(1524785993) from: 0x0000000000000000000000000000000000020000 Time delay: 521319 seconds Block delay: 58310\nEchidna_BenchmarkTest.doWithdraw(true) from: 0x0000000000000000000000000000000000020000 Time delay: 511822 seconds Block delay: 59983\n\n[2026-12-11 19:58:41.48] [Worker 0] Test echidna_no_overpayment falsified!\n  Call sequence:\nEchidna_BenchmarkTest.doDeposit(4370001) from: 0x0000000000000000000000000000000000020000 Time delay: 490448 seconds Block delay: 41437\nEchidna_BenchmarkTest.doDeposit(1366508991) from: 0x0000000000000000000000000000000000020000 Time delay: 38059 seconds Block delay: 22978\nEchidna_BenchmarkTest.doSeedOther() from: 0x0000000000000000000000000000000000010000 Time delay: 4177 seconds Block delay: 42595\nEchidna_BenchmarkTest.doWithdraw(true) from: 0x0000000000000000000000000000000000020000 Time delay: 420078 seconds Block delay: 45261\n\n[2026-12-11 19:58:41.49] [Worker 2] Test limit reached. Stopping.\n[2026-12-11 19:58:41.49] [Worker 3] Test limit reached. Stopping.\n[2026-12-11 19:58:41.51] [Worker 1] Test limit reached. Stopping.\n[2026-12-11 19:58:44.47] [status] tests: 1/1, fuzzing: 124/20000, values: [], cov: 0, corpus: 0, shrinking: W0:4235/5000(3), gas/s: 5576739\n[2026-12-11 19:58:44.93] [Worker 0] Test limit reached. Stopping.\n[2026-12-11 19:58:44.93] [status] tests: 1/1, fuzzing: 124/20000, values: [], cov: 0, corpus: 0, gas/s: 0\n{\"coverage\":{},\"error\":null,\"seed\":1,\"success\":true,\"tests\":[{\"contract\":\"\",\"error\":null,\"events\":[],\"name\":\"name\",\"status\":\"shrinking\",\"transactions\":[{\"arguments\":[\"0\"],\"contract\":\"\",\"function\":\"doDeposit\",\"gas\":\"12500000\",\"gasprice\":\"0x0\",\"value\":\"0x0\"},{\"arguments\":[],\"contract\":\"\",\"function\":\"doSeedOther\",\"gas\":\"12500000\",\"gasprice\":\"0x0\",\"value\":\"0x0\"},{\"arguments\":[\"true\"],\"contract\":\"\",\"function\":\"doWithdraw\",\"gas\":\"12500000\",\"gasprice\":\"0x0\",\"value\":\"0x0\"}],\"type\":\"property\"}]}\n--- stderr ---\nWARNING: Slither was explicitly disabled. Echidna uses Slither (https://github.com/crytic/slither) to perform source analysis, which makes fuzzing more effective. You should enable it.\n",
+   "message": "Ran the harness you supplied (Echidna_BenchmarkTest.sol:Echidna_BenchmarkTest).",
+   "findings": [
+    {
+     "title": "Other: invariant echidna_no_overpayment broken",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": null,
+     "contract": null,
+     "function": null,
+     "severity": 3,
+     "evidence": "Echidna falsified echidna_no_overpayment with the call sequence: doDeposit(4370001); doDeposit(1366508991); doSeedOther(); doWithdraw(true)",
+     "tool": "echidna",
+     "check": "echidna_no_overpayment",
+     "exploit_backed": true
+    }
+   ]
+  }
+ },
+ "merged": [
+  {
+   "id": "4e113f263ee3",
+   "title": "Reentrancy: reentrancy-eth",
+   "vuln_class": "reentrancy",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 15,
+   "contract": "TargetVault",
+   "function": "withdraw",
+   "severity": 4,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-eth] Reentrancy in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/Echidna_BenchmarkTest.sol#17)\n\tTargetVault.balances (../work/Echidna_BenchmarkTest.sol#9) can be used in cross function reentrancies:\n\t- TargetVault.balances (../work/Echidna_BenchmarkTest.sol#9)\n\t- TargetVault.deposit() (../work/Echidna_BenchmarkTest.sol#11)\n\t- TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18)",
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.9,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-eth",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 4,
+     "evidence": "Reentrancy in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (../work/Echidna_BenchmarkTest.sol#17)\n\tTargetVault.balances (../work/Echidna_BenchmarkTest.sol#9) can be used in cross function reentrancies:\n\t- TargetVault.balances (../work/Echidna_BenchmarkTest.sol#9)\n\t- TargetVault.deposit() (../work/Echidna_BenchmarkTest.sol#11)\n\t- TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18)",
+     "tool": "slither",
+     "check": "reentrancy-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 17,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: balances[msg.sender] = 0\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "5fa68ab26488",
+   "title": "Access control: Unprotected Ether Withdrawal",
+   "vuln_class": "access_control",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 66,
+   "contract": "Donor",
+   "function": "give",
+   "severity": 4,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:arbitrary-send-eth] Donor.give(TargetVault) (../work/Echidna_BenchmarkTest.sol#66) sends eth to arbitrary user\n\tDangerous calls:\n\t- v.deposit{value: address(this).balance}() (../work/Echidna_BenchmarkTest.sol#66)",
+    "[mythril:SWC-105] Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0); give(address)(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.9,
+   "members": [
+    {
+     "title": "Access control: arbitrary-send-eth",
+     "vuln_class": "access_control",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 4,
+     "evidence": "Donor.give(TargetVault) (../work/Echidna_BenchmarkTest.sol#66) sends eth to arbitrary user\n\tDangerous calls:\n\t- v.deposit{value: address(this).balance}() (../work/Echidna_BenchmarkTest.sol#66)",
+     "tool": "slither",
+     "check": "arbitrary-send-eth",
+     "exploit_backed": false
+    },
+    {
+     "title": "Access control: Unprotected Ether Withdrawal",
+     "vuln_class": "access_control",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 4,
+     "evidence": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0); give(address)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-105",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "cedde71a7b6a",
+   "title": "Other: invariant echidna_no_overpayment broken",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": null,
+   "contract": null,
+   "function": null,
+   "severity": 3,
+   "tools": [
+    "echidna"
+   ],
+   "evidence": [
+    "[echidna:echidna_no_overpayment] Echidna falsified echidna_no_overpayment with the call sequence: doDeposit(4370001); doDeposit(1366508991); doSeedOther(); doWithdraw(true)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Other: invariant echidna_no_overpayment broken",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": null,
+     "contract": null,
+     "function": null,
+     "severity": 3,
+     "evidence": "Echidna falsified echidna_no_overpayment with the call sequence: doDeposit(4370001); doDeposit(1366508991); doSeedOther(); doWithdraw(true)",
+     "tool": "echidna",
+     "check": "echidna_no_overpayment",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "6407246436ca",
+   "title": "Front-running: Transaction Order Dependence",
+   "vuln_class": "front_running",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 15,
+   "contract": "TargetVault",
+   "function": "withdraw",
+   "severity": 3,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-114] The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Front-running: Transaction Order Dependence",
+     "vuln_class": "front_running",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 3,
+     "evidence": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call\nCode: msg.sender.call{value: amount}(\"\")\nExploit transaction sequence: unknown(value=0x0); withdraw()(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-114",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "924c99d3a979",
+   "title": "Reentrancy: State access after external call",
+   "vuln_class": "reentrancy",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 55,
+   "contract": "Echidna_BenchmarkTest",
+   "function": "doWithdraw",
+   "severity": 2,
+   "tools": [
+    "mythril",
+    "slither"
+   ],
+   "evidence": [
+    "[slither:reentrancy-benign] Reentrancy in Echidna_BenchmarkTest.doWithdraw(bool) (../work/Echidna_BenchmarkTest.sol#53-57):\n\tExternal calls:\n\t- vault.withdraw() (../work/Echidna_BenchmarkTest.sol#55)\n\tState variables written after the call(s):\n\t- reenter = false (../work/Echidna_BenchmarkTest.sol#56)",
+    "[mythril:SWC-107] Read of persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+    "[mythril:SWC-107] Write to persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.7,
+   "members": [
+    {
+     "title": "Reentrancy: reentrancy-benign",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 55,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Reentrancy in Echidna_BenchmarkTest.doWithdraw(bool) (../work/Echidna_BenchmarkTest.sol#53-57):\n\tExternal calls:\n\t- vault.withdraw() (../work/Echidna_BenchmarkTest.sol#55)\n\tState variables written after the call(s):\n\t- reenter = false (../work/Echidna_BenchmarkTest.sol#56)",
+     "tool": "slither",
+     "check": "reentrancy-benign",
+     "exploit_backed": false
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 56,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    },
+    {
+     "title": "Reentrancy: State access after external call",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 56,
+     "contract": "Echidna_BenchmarkTest",
+     "function": "doWithdraw",
+     "severity": 2,
+     "evidence": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a fixed address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.\nCode: reenter = false\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "e70369211e18",
+   "title": "requirement violation",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": null,
+   "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+   "function": "withdraw",
+   "severity": 2,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-123] A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments). This issue is reported for internal compiler generated code.\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.6,
+   "members": [
+    {
+     "title": "requirement violation",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": null,
+     "contract": "0x72c68108a82e82617b93d1be0d7975d762035015",
+     "function": "withdraw",
+     "severity": 2,
+     "evidence": "A requirement was violated in a nested call and the call was reverted as a result.\nMake sure valid inputs are provided to the nested call (for instance, via passed arguments). This issue is reported for internal compiler generated code.\nExploit transaction sequence: unknown(value=0x0); doWithdraw(bool)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-123",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "9994ffd94363",
+   "title": "Reentrancy: External Call To User-Supplied Address",
+   "vuln_class": "reentrancy",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 66,
+   "contract": "Donor",
+   "function": "give",
+   "severity": 2,
+   "tools": [
+    "mythril"
+   ],
+   "evidence": [
+    "[mythril:SWC-107] A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0)"
+   ],
+   "exploit_backed": true,
+   "score": 0.6,
+   "members": [
+    {
+     "title": "Reentrancy: External Call To User-Supplied Address",
+     "vuln_class": "reentrancy",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 66,
+     "contract": "Donor",
+     "function": "give",
+     "severity": 2,
+     "evidence": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.\nCode: v.deposit{value: address(this).balance}()\nExploit transaction sequence: unknown(value=0x0); give(address)(value=0x0)",
+     "tool": "mythril",
+     "check": "SWC-107",
+     "exploit_backed": true
+    }
+   ]
+  },
+  {
+   "id": "43959b94e3d0",
+   "title": "solc-version",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 6,
+   "contract": null,
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:solc-version] Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/Echidna_BenchmarkTest.sol#6)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "solc-version",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 6,
+     "contract": null,
+     "function": null,
+     "severity": 1,
+     "evidence": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (../work/Echidna_BenchmarkTest.sol#6)",
+     "tool": "slither",
+     "check": "solc-version",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "76e59376e2d7",
+   "title": "low-level-calls",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 15,
+   "contract": "TargetVault",
+   "function": "withdraw",
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:low-level-calls] Low level call in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "low-level-calls",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 15,
+     "contract": "TargetVault",
+     "function": "withdraw",
+     "severity": 1,
+     "evidence": "Low level call in TargetVault.withdraw() (../work/Echidna_BenchmarkTest.sol#13-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (../work/Echidna_BenchmarkTest.sol#15)",
+     "tool": "slither",
+     "check": "low-level-calls",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "390850dec951",
+   "title": "naming-convention",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 21,
+   "contract": "Echidna_BenchmarkTest",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:naming-convention] Contract Echidna_BenchmarkTest (../work/Echidna_BenchmarkTest.sol#21-62) is not in CapWords"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "naming-convention",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 21,
+     "contract": "Echidna_BenchmarkTest",
+     "function": null,
+     "severity": 1,
+     "evidence": "Contract Echidna_BenchmarkTest (../work/Echidna_BenchmarkTest.sol#21-62) is not in CapWords",
+     "tool": "slither",
+     "check": "naming-convention",
+     "exploit_backed": false
+    }
+   ]
+  },
+  {
+   "id": "d32a84356916",
+   "title": "immutable-states",
+   "vuln_class": "other",
+   "file": "Echidna_BenchmarkTest.sol",
+   "line": 22,
+   "contract": "Echidna_BenchmarkTest",
+   "function": null,
+   "severity": 1,
+   "tools": [
+    "slither"
+   ],
+   "evidence": [
+    "[slither:immutable-states] Echidna_BenchmarkTest.vault (../work/Echidna_BenchmarkTest.sol#22) should be immutable"
+   ],
+   "exploit_backed": false,
+   "score": 0.2,
+   "members": [
+    {
+     "title": "immutable-states",
+     "vuln_class": "other",
+     "file": "Echidna_BenchmarkTest.sol",
+     "line": 22,
+     "contract": "Echidna_BenchmarkTest",
+     "function": null,
+     "severity": 1,
+     "evidence": "Echidna_BenchmarkTest.vault (../work/Echidna_BenchmarkTest.sol#22) should be immutable",
+     "tool": "slither",
+     "check": "immutable-states",
+     "exploit_backed": false
+    }
+   ]
+  }
+ ]
+}

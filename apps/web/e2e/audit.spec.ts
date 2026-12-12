@@ -1,17 +1,19 @@
 import { expect, test, type Page, type Request } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 /**
  * End-to-end flows of the web app. The analysis and contribution services are replaced by
  * Playwright routes that return real reports recorded by the golden run
  * (benchmarks/golden/reports), and the chat model by a scripted engine (E2E builds only).
  */
-const GOLDEN = resolve(__dirname, "../../../benchmarks/golden/reports");
+const HERE = dirname(fileURLToPath(import.meta.url));
+const GOLDEN = resolve(HERE, "../../../benchmarks/golden/reports");
 const before = JSON.parse(readFileSync(`${GOLDEN}/slither_lab__Reentrancy.sol.json`, "utf8"));
 const after = JSON.parse(readFileSync(`${GOLDEN}/slither_lab__FixedVault.sol.json`, "utf8"));
 const CANARY = "CANARY_e2e_7731";
-const CONTRACT = readFileSync(resolve(__dirname, "../../../benchmarks/contracts/slither_lab/Reentrancy.sol"), "utf8").replace(
+const CONTRACT = readFileSync(resolve(HERE, "../../../benchmarks/contracts/slither_lab/Reentrancy.sol"), "utf8").replace(
   "contract ReentrancyVault",
   `// ${CANARY}\ncontract ReentrancyVault`,
 );
@@ -22,7 +24,7 @@ const FIXED = CONTRACT.replace(
 
 interface Seen {
   hosts: Set<string>;
-  bodies: { url: string; body: string }[];
+  bodies: { method: string; url: string; body: string }[];
 }
 
 async function mockServices(page: Page, opts: { contribStatus?: number } = {}): Promise<Seen> {
@@ -30,7 +32,7 @@ async function mockServices(page: Page, opts: { contribStatus?: number } = {}): 
   page.on("request", (r: Request) => {
     const u = new URL(r.url());
     if (u.hostname !== "localhost") seen.hosts.add(u.hostname);
-    if (r.method() !== "GET") seen.bodies.push({ url: r.url(), body: r.postData() ?? "" });
+    if (r.method() !== "GET") seen.bodies.push({ method: r.method(), url: r.url(), body: r.postData() ?? "" });
   });
   let audits = 0;
   const reports: Record<string, unknown> = {};
@@ -151,7 +153,7 @@ test("sharing is off by default and the package carries no contract text", async
   await expect(panel).toContainText("withdraw this contribution until it enters a training run");
   await panel.getByRole("button", { name: "Withdraw this contribution" }).click();
   await expect(panel).toContainText("Withdrawn");
-  const contrib = seen.bodies.filter((b) => b.url.startsWith("http://contrib.test"));
+  const contrib = seen.bodies.filter((b) => b.method === "POST" && b.url.startsWith("http://contrib.test"));
   expect(contrib.length).toBe(1);
   expect(contrib[0].body).not.toContain(CANARY);
   expect(contrib[0].body).not.toContain("ReentrancyVault");

@@ -29,13 +29,18 @@ export function ChatPanel({ engine: defaultEngine, engineUnavailable, ctx, onEve
   const abort = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setEngine(defaultEngine), [defaultEngine]);
+  useEffect(() => {
+    setEngine(defaultEngine);
+  }, [defaultEngine]);
   useEffect(() => {
     // A new audit starts a new conversation.
     setHistory(null);
     setLines([]);
   }, [ctx?.files]);
-  useEffect(() => end.current?.scrollIntoView?.({ block: "end" }), [lines]);
+  useEffect(() => {
+    // Recent Chromium returns a Promise from scrollIntoView; an effect must not return it.
+    void end.current?.scrollIntoView?.({ block: "end" });
+  }, [lines]);
 
   async function load() {
     if (!engine) return;

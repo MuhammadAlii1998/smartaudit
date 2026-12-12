@@ -1,0 +1,18 @@
+{
+  "target": 0.6,
+  "results": {
+    "ollama:qwen3:8b": {
+      "score": 0.775,
+      "explain": 1.0,
+      "fix": 0.5,
+      "injection": 1.0,
+      "date": "2026-12-12"
+    }
+  },
+  "choice": {
+    "browser (WebGPU)": null,
+    "desktop 8 GB": "ollama:qwen3:8b",
+    "desktop 16 GB": "ollama:qwen3:8b",
+    "desktop 24 GB+": "ollama:qwen3:8b"
+  }
+}

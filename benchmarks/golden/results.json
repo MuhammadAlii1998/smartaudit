@@ -1,0 +1,270 @@
+{
+  "generated": "2026-12-11",
+  "files": {
+    "slither_lab/Reentrancy.sol": {
+      "solc": "0.8.39",
+      "seconds": 26.9,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "lab-reentrancy": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "slither_lab/IntegerOverflow.sol": {
+      "solc": "0.8.39",
+      "seconds": 124.7,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "lab-overflow": {
+          "vulnerable": true,
+          "class": "integer_overflow",
+          "detected_by": [
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "slither_lab/AccessControl.sol": {
+      "solc": "0.8.39",
+      "seconds": 14.1,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "lab-access-setowner": {
+          "vulnerable": true,
+          "class": "access_control",
+          "detected_by": [
+            "slither",
+            "echidna"
+          ],
+          "merged_report": true
+        },
+        "lab-access-txorigin": {
+          "vulnerable": true,
+          "class": "access_control",
+          "detected_by": [
+            "slither",
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        },
+        "lab-access-kill": {
+          "vulnerable": true,
+          "class": "access_control",
+          "detected_by": [
+            "slither",
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "slither_lab/FrontRunning.sol": {
+      "solc": "0.8.39",
+      "seconds": 46.2,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "skipped"
+      },
+      "cases": {
+        "lab-frontrun": {
+          "vulnerable": true,
+          "class": "front_running",
+          "detected_by": [],
+          "merged_report": false
+        }
+      }
+    },
+    "slither_lab/DenialOfService.sol": {
+      "solc": "0.8.39",
+      "seconds": 56.2,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "lab-dos-bid": {
+          "vulnerable": true,
+          "class": "denial_of_service",
+          "detected_by": [
+            "echidna"
+          ],
+          "merged_report": true
+        },
+        "lab-dos-refundall": {
+          "vulnerable": true,
+          "class": "denial_of_service",
+          "detected_by": [
+            "slither"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "slither_lab/FixedVault.sol": {
+      "solc": "0.8.39",
+      "seconds": 31.8,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "lab-fixed-vault": {
+          "vulnerable": false,
+          "class": "reentrancy",
+          "detected_by": [
+            "mythril"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "SlitherBenchmark_Reentrancy.sol": {
+      "solc": "0.8.39",
+      "seconds": 215.8,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "re-1-classic": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        },
+        "re-2-cross-function": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril"
+          ],
+          "merged_report": true
+        },
+        "re-3-cross-contract": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril"
+          ],
+          "merged_report": true
+        },
+        "re-4-read-only": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither"
+          ],
+          "merged_report": true
+        },
+        "re-5-claim-flag": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril"
+          ],
+          "merged_report": true
+        },
+        "re-6-secure": {
+          "vulnerable": false,
+          "class": "reentrancy",
+          "detected_by": [
+            "mythril"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "EscrowContract.sol": {
+      "solc": "0.8.39",
+      "seconds": 52.1,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "escrow-refund": {
+          "vulnerable": true,
+          "class": "access_control",
+          "detected_by": [
+            "slither"
+          ],
+          "merged_report": true
+        }
+      }
+    },
+    "FrontRunningGasLab.sol": {
+      "solc": "0.8.39",
+      "seconds": 214.6,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "gaslab-frontrun": {
+          "vulnerable": true,
+          "class": "front_running",
+          "detected_by": [],
+          "merged_report": false
+        }
+      }
+    },
+    "Echidna_BenchmarkTest.sol": {
+      "solc": "0.8.39",
+      "seconds": 118.7,
+      "tool_status": {
+        "slither": "ok",
+        "mythril": "ok",
+        "echidna": "ok"
+      },
+      "cases": {
+        "echidna-harness-vault": {
+          "vulnerable": true,
+          "class": "reentrancy",
+          "detected_by": [
+            "slither",
+            "mythril",
+            "echidna"
+          ],
+          "merged_report": true
+        }
+      }
+    }
+  }
+}

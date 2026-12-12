@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.0-wip.2 (12 Dec 2026)
+
+- Golden benchmark recorded with all three tools (`benchmarks/golden/RESULTS.md`): the merged report
+  finds 14 of 16 vulnerable cases; Mythril gives a false positive on both secure contracts (its
+  reentrancy warning on a lock reset after the call). Reports saved for tests and training examples.
+  Regression test: `SMARTAUDIT_SLOW=1 pytest tests/test_golden.py` (about 15 min).
+- Playwright end-to-end tests: 14 passed (7 flows × desktop and phone sizes), using recorded
+  reports and a scripted model. Try: `npm run e2e`.
+- Fixed: on phones the chat panel overlapped the page (sticky column, table wider than the
+  screen); React effects returned the Promise from `scrollIntoView` in recent Chromium.
+- Curated training examples from the benchmark (`ml/dataset/make_curated.py`): explanations of
+  known vulnerable cases only, "not sure" answers for single-tool findings, one injection case.
+- `publish.py --base-only` publishes the first manifest without an adapter; DEPLOY.md,
+  ARCHITECTURE.md, README.md and OPEN_QUESTIONS.md written.
+
 ## 0.1.0-wip (11 Dec 2026), first commit of the MVP build (branch mvp-build)
 
 What runs:

@@ -16,6 +16,7 @@ export function DiffView({ before, after }: { before: SourceFile[]; after: Sourc
             <figcaption>
               {f.path}: <span className="add">+{s.added}</span> <span className="del">−{s.removed}</span>
             </figcaption>
+            <div className="table-scroll">
             <table className="diff-table">
               <tbody>
                 {d.map((l, i) => (
@@ -33,6 +34,7 @@ export function DiffView({ before, after }: { before: SourceFile[]; after: Sourc
                 ))}
               </tbody>
             </table>
+            </div>
           </figure>
         );
       })}

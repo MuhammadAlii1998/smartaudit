@@ -120,6 +120,7 @@ export function MergedReport({ merged, showInfo }: { merged: MergedFinding[]; sh
       {rows.length === 0 ? (
         <p>No findings to show.</p>
       ) : (
+        <div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -153,6 +154,7 @@ export function MergedReport({ merged, showInfo }: { merged: MergedFinding[]; sh
             })}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

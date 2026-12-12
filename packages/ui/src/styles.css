@@ -73,9 +73,11 @@ input.filename { width: 14rem; }
 .app { max-width: 1400px; margin: 0 auto; padding: 1rem; }
 .top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: 1rem; align-items: start; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
 .side-col .panel { position: sticky; top: 1rem; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .side-col .panel { position: static; } }
+.main-col, .side-col { min-width: 0; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
 
 .badge { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.45rem; border-radius: 999px; border: 1px solid var(--line); }
 .badge.mode-web { border-color: var(--med); color: var(--med); }
@@ -106,6 +108,7 @@ fieldset.tools { border: 1px solid var(--line); border-radius: var(--radius); ma
 .findings li.sev-4 { border-left-color: var(--high); } .findings li.sev-3 { border-left-color: var(--med); } .findings li.sev-2 { border-left-color: var(--low); }
 
 table { border-collapse: collapse; width: 100%; }
+td { overflow-wrap: anywhere; }
 th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .merged .toggle { display: block; margin: 0.5rem 0; }
 

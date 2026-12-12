@@ -45,11 +45,16 @@ def main() -> None:
     ap.add_argument("--repo", required=True)
     ap.add_argument("--base-models", required=True, type=Path)
     ap.add_argument("--push", action="store_true")
+    ap.add_argument("--base-only", action="store_true", help="publish base models only (no adapter, no shared knowledge): no gate needed")
     a = ap.parse_args()
-    gate = a.data / "gate.json"
-    if not gate.exists() or not json.loads(gate.read_text()).get("passed"):
-        sys.exit("Refusing to publish: the release gate has not passed (run ml/release/gate.py).")
-    m = manifest(a.version, a.data, a.repo, json.loads(a.base_models.read_text()))
+    a.data.mkdir(parents=True, exist_ok=True)
+    if a.base_only:
+        m = {"version": a.version, "models": json.loads(a.base_models.read_text()), "adapter": None, "knowledge_index": None}
+    else:
+        gate = a.data / "gate.json"
+        if not gate.exists() or not json.loads(gate.read_text()).get("passed"):
+            sys.exit("Refusing to publish: the release gate has not passed (run ml/release/gate.py).")
+        m = manifest(a.version, a.data, a.repo, json.loads(a.base_models.read_text()))
     (a.data / "manifest.json").write_text(json.dumps(m, indent=2))
     print(json.dumps(m, indent=2))
     if not a.push:
@@ -58,7 +63,8 @@ def main() -> None:
     from huggingface_hub import HfApi
 
     api = HfApi()
-    for name in ("adapter.gguf", "knowledge_index.json", "manifest.json", "dataset_card.json", "gate.json", "eval.json"):
+    names = ("manifest.json",) if a.base_only else ("adapter.gguf", "knowledge_index.json", "manifest.json", "dataset_card.json", "gate.json", "eval.json")
+    for name in names:
         p = a.data / name
         if p.exists():
             api.upload_file(path_or_fileobj=str(p), path_in_repo=f"{a.version}/{name}", repo_id=a.repo, repo_type="model")

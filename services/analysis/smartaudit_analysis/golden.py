@@ -39,7 +39,7 @@ def _matches(f: Finding, case: dict, user_harness: bool) -> bool:
     return f.contract == case["contract"] or f.contract is None
 
 
-def run(only: list[str] | None = None) -> dict:
+def run(only: list[str] | None = None, save_reports: bool = True) -> dict:
     cases = json.loads((GOLDEN / "cases.json").read_text())["files"]
     out = {"generated": time.strftime("%Y-%m-%d"), "files": {}}
     for rel, file_cases in cases.items():
@@ -72,6 +72,9 @@ def run(only: list[str] | None = None) -> dict:
                 "merged_report": merged_hit,
             }
         out["files"][rel] = entry
+        if not save_reports:
+            print(f"{rel}: {entry['seconds']}s {entry['tool_status']}", file=sys.stderr, flush=True)
+            continue
         reports = GOLDEN / "reports"
         reports.mkdir(exist_ok=True)
         slim = rep.model_dump(mode="json")
