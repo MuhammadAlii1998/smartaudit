@@ -22,7 +22,7 @@ What you will end up with:
 - A GitHub account, with this repository pushed to it (public, so Actions and Releases are free).
 - On your computer: git, Node 22+, Python 3.12, Docker (only to test locally).
 - Replace the placeholders, then commit:
-  - `apps/desktop/src-tauri/tauri.conf.json`: `OWNER` in the updater URL, `pubkey` (step 6), and
+  - `apps/desktop/src-tauri/tauri.conf.json`: `pubkey` (step 6) and
     `contrib.smartaudit.example` in the CSP.
   - `apps/desktop/src-tauri/src/lib.rs`: `MANIFEST_URL` (step 7) and `CONTRIB_BASE` (step 3).
 

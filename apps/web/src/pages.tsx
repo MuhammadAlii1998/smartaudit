@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const REPO = import.meta.env.VITE_GITHUB_REPO ?? "OWNER/smartaudit";
+const REPO = import.meta.env.VITE_GITHUB_REPO ?? "MuhammadAlii1998/smartaudit";
 const RELEASES = `https://github.com/${REPO}/releases/latest`;
 
 export function DownloadPage({ nav }: { nav: ReactNode }) {
