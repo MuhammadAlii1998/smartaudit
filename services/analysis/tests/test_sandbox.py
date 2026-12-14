@@ -79,6 +79,9 @@ def test_local_env_is_minimal(tmp_path, monkeypatch):
 
 
 def _docker(tmp_path, argv, limits=None):
+    # pytest makes tmp_path 0700; the container user (65534) must be able to enter /work, as it can
+    # with the real workspace(), which sets 0755. Docker Desktop on macOS hides this; Linux does not.
+    os.chmod(tmp_path, 0o755)
     sb = DockerSandbox({"slither": "smartaudit/slither:0.11.4"})
     return sb.run("slither", argv, tmp_path, limits or Limits(timeout_s=60, memory="256m"))
 
