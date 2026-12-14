@@ -32,7 +32,7 @@ What you will end up with:
 python3.12 -m venv .venv && .venv/bin/pip install -e "services/analysis[dev,desktop]" -e "services/contrib[dev]"
 npm ci
 ./tools/build.sh 0.8.39                     # builds the four tool images (first time: a few GB of downloads)
-SMARTAUDIT_SANDBOX=docker .venv/bin/python -m smartaudit_analysis &   # API on :8787
+SMARTAUDIT_SANDBOX=docker SMARTAUDIT_DB=:memory: .venv/bin/python -m smartaudit_analysis &   # API on :8787 (the default database path is for the server)
 .venv/bin/python -m smartaudit_contrib.app &                          # contributions on :8788
 npm run dev                                  # web app on http://localhost:5173
 ```
