@@ -101,12 +101,15 @@ jobs:
         shell: bash
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release download "$LLAMA_CPP_TAG" -R ggml-org/llama.cpp -p "llama-${LLAMA_CPP_TAG}-bin-${{ matrix.llama }}" -D "$RUNNER_TEMP/llama"
-          mkdir -p "$RUNNER_TEMP/llama/x" apps/desktop/src-tauri/binaries/llama
-          f=$(ls "$RUNNER_TEMP"/llama/llama-*)
-          case "$f" in *.zip) unzip -q "$f" -d "$RUNNER_TEMP/llama/x" ;; *) tar -xzf "$f" -C "$RUNNER_TEMP/llama/x" ;; esac
-          srv=$(find "$RUNNER_TEMP/llama/x" -type f \( -name llama-server -o -name llama-server.exe \) | head -1)
-          test -n "$srv"
+          # On Windows RUNNER_TEMP is "D:\a\_temp"; bash globbing treats the backslashes as escapes.
+          T="$RUNNER_TEMP"; if [ "$RUNNER_OS" = "Windows" ]; then T=$(cygpath -u "$RUNNER_TEMP"); fi
+          gh release download "$LLAMA_CPP_TAG" -R ggml-org/llama.cpp -p "llama-${LLAMA_CPP_TAG}-bin-${{ matrix.llama }}" -D "$T/llama"
+          mkdir -p "$T/llama/x" apps/desktop/src-tauri/binaries/llama
+          f=$(ls "$T"/llama/llama-*)
+          echo "downloaded: $f"
+          case "$f" in *.zip) unzip -q "$f" -d "$T/llama/x" ;; *) tar -xzf "$f" -C "$T/llama/x" ;; esac
+          srv=$(find "$T/llama/x" -type f \( -name llama-server -o -name llama-server.exe \) | head -1)
+          test -n "$srv" || { echo "::error::llama-server not found in $f"; find "$T/llama/x" | head -50; exit 1; }
           cp -R "$(dirname "$srv")"/. apps/desktop/src-tauri/binaries/llama/
           ls apps/desktop/src-tauri/binaries/llama
       - name: Build and attach to the draft release
