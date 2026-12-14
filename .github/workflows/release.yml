@@ -107,7 +107,8 @@ jobs:
           mkdir -p "$T/llama/x" apps/desktop/src-tauri/binaries/llama
           f=$(ls "$T"/llama/llama-*)
           echo "downloaded: $f"
-          case "$f" in *.zip) unzip -q "$f" -d "$T/llama/x" ;; *) tar -xzf "$f" -C "$T/llama/x" ;; esac
+          # Git Bash on Windows runners has no unzip; Python (set up above) extracts zips everywhere.
+          case "$f" in *.zip) python -m zipfile -e "$f" "$T/llama/x" ;; *) tar -xzf "$f" -C "$T/llama/x" ;; esac
           srv=$(find "$T/llama/x" -type f \( -name llama-server -o -name llama-server.exe \) | head -1)
           test -n "$srv" || { echo "::error::llama-server not found in $f"; find "$T/llama/x" | head -50; exit 1; }
           cp -R "$(dirname "$srv")"/. apps/desktop/src-tauri/binaries/llama/

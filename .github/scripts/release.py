@@ -291,4 +291,12 @@ if __name__ == "__main__":
     try:
         main(sys.argv[1:])
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"GitHub API {e.code} on {e.url}: {e.read()[:500]!r}")
+        msg = f"GitHub API {e.code} on {e.url}: {e.read()[:500]!r}"
+        print(f"::error::{msg}" if os.environ.get("GITHUB_ACTIONS") else msg, file=sys.stderr)
+        sys.exit(1)
+    except SystemExit as e:
+        # In Actions, print the reason as an annotation so it shows on the run page without the log.
+        if isinstance(e.code, str) and os.environ.get("GITHUB_ACTIONS"):
+            print(f"::error::{e.code}".replace("\n", "%0A"), file=sys.stderr)
+            sys.exit(1)
+        raise
