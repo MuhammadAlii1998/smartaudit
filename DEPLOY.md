@@ -22,8 +22,8 @@ What you will end up with:
 - A GitHub account, with this repository pushed to it (public, so Actions and Releases are free).
 - On your computer: git, Node 22+, Python 3.12, Docker (only to test locally).
 - Replace the placeholders, then commit:
-  - `apps/desktop/src-tauri/tauri.conf.json`: `pubkey` (step 6) and
-    `contrib.smartaudit.example` in the CSP.
+  - `apps/desktop/src-tauri/tauri.conf.json`: `contrib.smartaudit.example` in the CSP. (The updater
+    `pubkey` is already set; see step 6.)
   - `apps/desktop/src-tauri/src/lib.rs`: `MANIFEST_URL` (step 7) and `CONTRIB_BASE` (step 3).
 
 ## 1. Run it locally first (10 minutes)
@@ -115,16 +115,40 @@ minutes count ten times.
 
 ## 6. Desktop releases (30 minutes the first time)
 
-1. Create the updater signing key on your computer (keep the private key secret):
-   `npx tauri signer generate -w ~/.tauri/smartaudit.key`
-2. Put the public key in `tauri.conf.json` (`plugins.updater.pubkey`). Add the private key and its
-   password as repository secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
-3. Tag a version: `git tag v0.1.0 && git push --tags`. The "Release desktop app" workflow builds
-   macOS (Apple Silicon), Windows and Linux installers. It bundles the analysis sidecar and
-   llama.cpp's `llama-server` (pinned to release b13171; check that the asset names still match
-   when you change it), and attaches everything to a **draft** release.
-4. Install one build from the draft and check it: it starts, downloads the model, and can run an
-   audit offline. Then publish the draft. Installed apps pick up the update on their next launch.
+The repository must be **public**: assets on a private repository's releases return 404 to anyone
+who is not signed in with access, so the download page would not work.
+
+1. Updater signing key. One was generated on 14 Dec 2026 at `~/.tauri/smartaudit.key` (password in
+   `~/.tauri/smartaudit.key.password`, both readable only by the owner); its public key is in
+   `tauri.conf.json` (`plugins.updater.pubkey`). Back both files up somewhere safe: losing them
+   means installed apps can no longer update. To start over, run
+   `npx tauri signer generate -w ~/.tauri/smartaudit.key` and replace the public key.
+2. Add the repository secrets (Settings → Secrets and variables → Actions):
+   `TAURI_SIGNING_PRIVATE_KEY` = contents of `~/.tauri/smartaudit.key`, and
+   `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` = contents of `~/.tauri/smartaudit.key.password`.
+   (`pbcopy < ~/.tauri/smartaudit.key` copies a file on macOS.) The release stops early if either is missing.
+3. Prepare the version: bump `version` in `apps/desktop/src-tauri/tauri.conf.json`,
+   `apps/desktop/src-tauri/Cargo.toml` and `apps/desktop/package.json` (all three must match), and
+   add a `## <version> (<date>)` section to CHANGELOG.md. That section becomes the release notes and
+   the update notes shown in the app. Check with `python3 .github/scripts/release.py check v<version>`.
+4. Tag and push: `git tag -a v0.1.0 -m "SmartAudit 0.1.0" && git push origin v0.1.0`.
+   The "Release desktop app" workflow then:
+   - checks the tag against the versions and CHANGELOG, and that the signing secrets exist;
+   - creates a **draft** release with the notes;
+   - builds macOS (Apple Silicon and Intel, ad-hoc signed), Windows (NSIS .exe and .msi) and Linux
+     (AppImage, .deb, .rpm) installers, each bundling the analysis sidecar and llama.cpp's
+     `llama-server` (pinned to b13171; check the asset names when you change it);
+   - adds fixed-name copies (`SmartAudit-macOS-AppleSilicon.dmg`, `SmartAudit-macOS-Intel.dmg`,
+     `SmartAudit-Windows-x64-setup.exe`, `SmartAudit-Windows-x64.msi`,
+     `SmartAudit-Linux-x86_64.AppImage`, `SmartAudit-Linux-amd64.deb`,
+     `SmartAudit-Linux-x86_64.rpm`), `SHA256SUMS.txt` and one `latest.json` for the updater.
+5. Install one build from the draft and check it: it starts, downloads the model, and can run an
+   audit offline. Then press **Publish release**. Only then do the download page's links
+   (`https://github.com/<owner>/smartaudit/releases/latest/download/<fixed name>`) and the in-app
+   updater see it: `latest` ignores drafts and pre-releases.
+
+A failed job can be re-run from the Actions page; the draft is reused and finalize rebuilds the
+extra files. Once a release is published, the workflow refuses to touch it: tag a new version.
 
 Not covered by free tiers: code signing. Without an Apple Developer ID ($99 a year) macOS shows an
 "unidentified developer" warning (users right-click and choose Open). Without a Windows code-signing

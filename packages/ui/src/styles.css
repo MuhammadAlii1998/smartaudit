@@ -132,3 +132,20 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 
 .consent { margin-top: 1rem; }
 .consent pre { max-height: 16rem; }
+
+/* Download page (web app) */
+a.button {
+  display: inline-block; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius);
+  padding: 0.4rem 0.8rem; text-decoration: none; color: var(--text);
+}
+a.button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+a.button:hover { border-color: var(--accent); }
+.download { max-width: 760px; }
+.download-primary { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; align-items: center; margin: 1.25rem 0; }
+.download-primary .button { padding: 0.7rem 1.2rem; font-weight: 600; font-size: 1.05rem; }
+.download-list { list-style: none; padding: 0; margin: 0 0 0.75rem; border-top: 1px solid var(--line); }
+.download-list li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--line);
+}
+.download-list a { overflow-wrap: anywhere; }

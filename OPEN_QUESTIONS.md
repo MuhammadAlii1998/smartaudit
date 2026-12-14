@@ -9,7 +9,7 @@ DECISIONS.md.
    Face, Kaggle. Each needs a person to sign up. Oracle also needs a credit card. Follow DEPLOY.md.
 2. **Names and domains**: the API and contribution host names, the GitHub owner and the Hugging
    Face repository. Placeholders are listed in DEPLOY.md step 0.
-3. **Updater signing key**: generate it yourself (DEPLOY.md step 6). Losing the private key means
+3. **Updater signing key**: generated on 14 Dec 2026 (DEPLOY.md step 6); back it up. Losing the private key means
    installed apps can no longer update automatically.
 
 ## Needs money, or a decision not to spend it

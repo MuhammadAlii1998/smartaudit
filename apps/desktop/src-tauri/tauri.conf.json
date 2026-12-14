@@ -21,12 +21,14 @@
     "createUpdaterArtifacts": true,
     "externalBin": ["binaries/smartaudit-analysis"],
     "resources": { "binaries/llama/": "llama/" },
-    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.icns", "icons/icon.ico"]
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "11.0" },
+    "windows": { "nsis": { "installMode": "currentUser" } }
   },
   "plugins": {
     "updater": {
       "endpoints": ["https://github.com/MuhammadAlii1998/smartaudit/releases/latest/download/latest.json"],
-      "pubkey": "REPLACE_WITH_TAURI_UPDATER_PUBLIC_KEY"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVEOEI5NEI1Njc5OTc0RUMKUldUc2RKbG50WlNMWFhUYllnNkhkREtNV3hTMWhKY1lFMHYycHRTWExpZ3BFbHZ1bUtBV2w4dUYK"
     }
   }
 }

@@ -21,6 +21,8 @@ jobs:
         run: cd services/analysis && python -m pytest -q
       - name: Contribution service and package scanner
         run: cd services/contrib && python -m pytest -q
+      - name: Release script (version check, fixed-name installers, updater manifest)
+        run: python -m pytest -q .github/scripts
       - name: Learning pipeline (dataset, gate, publish refusal)
         run: python -m pytest -q ml/tests
 

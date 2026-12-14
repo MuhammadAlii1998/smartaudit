@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.0 (14 Dec 2026)
+
+First public release of the SmartAudit desktop app.
+
+- Audit Solidity contracts on your own computer with Slither, Mythril and Echidna, each result shown
+  separately and merged into one ranked report that names the tools behind each finding.
+- Chat about the findings with a local model (llama.cpp), ask for a fix, and see the contract
+  recompiled and re-checked with a before/after view. After the first model download it works offline.
+- Reports are kept in an encrypted store on your disk. Nothing is sent anywhere except the model
+  download and app updates; sharing abstract knowledge is off by default and shows you the exact package first.
+- Installers for macOS (Apple Silicon and Intel), Windows 10/11 (64-bit) and Linux (AppImage, .deb,
+  .rpm). Installed copies update themselves from signed GitHub Releases.
+- Needs Docker Desktop, or Slither, Mythril and Echidna on your PATH, to run the analysis tools.
+
+Known limits: the installers are not signed with a paid Apple or Windows certificate, so the first
+launch shows a warning (see the release notes). The app has not yet been tested on a 16 GB laptop.
+
 ## 0.1.0-wip.3 (12 Dec 2026)
 
 - Model bake-off run on the two local models: qwen3:8b 0.785 (passes the injection test),

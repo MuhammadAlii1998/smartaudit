@@ -182,8 +182,33 @@ test("without WebGPU the chat explains why and the audit still works", async ({ 
   await expect(page.locator(".chat")).toContainText("no WebGPU");
 });
 
-test("download page links to the latest release", async ({ page }) => {
+test("download page links straight to every installer of the latest release", async ({ page }) => {
   await mockServices(page);
   await page.goto("/#/download");
-  await expect(page.getByTestId("download-link")).toHaveAttribute("href", /releases\/latest$/);
+  const direct = /\/releases\/latest\/download\/SmartAudit-[A-Za-z0-9_-]+\.(dmg|exe|msi|AppImage|deb|rpm)$/;
+  for (const id of ["mac-arm", "mac-intel", "windows", "windows-msi", "linux", "linux-deb", "linux-rpm"]) {
+    await expect(page.getByTestId(`download-${id}`)).toHaveAttribute("href", direct);
+  }
 });
+
+for (const [os, ua, platform, file] of [
+  ["Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Windows", "SmartAudit-Windows-x64-setup.exe"],
+  ["Apple Silicon Mac", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "macOS", "SmartAudit-macOS-AppleSilicon.dmg"],
+  ["Linux", "Mozilla/5.0 (X11; Linux x86_64)", "Linux", "SmartAudit-Linux-x86_64.AppImage"],
+] as const) {
+  test(`download page offers the ${os} installer first`, async ({ page }) => {
+    await page.addInitScript(
+      ([ua, platform]) => {
+        Object.defineProperty(navigator, "userAgent", { value: ua, configurable: true });
+        Object.defineProperty(navigator, "userAgentData", {
+          value: { platform, getHighEntropyValues: async () => ({ architecture: "arm" }) },
+          configurable: true,
+        });
+      },
+      [ua, platform],
+    );
+    await mockServices(page);
+    await page.goto("/#/download");
+    await expect(page.getByTestId("download-primary")).toHaveAttribute("href", new RegExp(`/releases/latest/download/${file}$`));
+  });
+}
