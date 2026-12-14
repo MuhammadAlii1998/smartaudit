@@ -121,3 +121,15 @@ def test_container_timeout_is_enforced(tmp_path):
 def test_container_runs_unprivileged(tmp_path):
     r = _docker(tmp_path, ["id", "-u"])
     assert r.stdout.strip() == "65534"
+
+
+def test_find_docker_looks_beyond_a_minimal_path(tmp_path, monkeypatch):
+    # macOS gives apps opened from Finder PATH=/usr/bin:/bin:/usr/sbin:/sbin, without /usr/local/bin.
+    from smartaudit_analysis.sandbox import find_docker
+
+    fake = tmp_path / "docker"
+    fake.write_text("#!/bin/sh\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", "/nonexistent")
+    assert find_docker(extra_dirs=[str(tmp_path)]) == str(fake)
+    assert find_docker(extra_dirs=[]) == "docker"

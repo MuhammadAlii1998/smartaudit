@@ -106,13 +106,30 @@ class Sandbox:
         return f"{self.mount}/{rel}"
 
 
+DOCKER_DIRS = [
+    # A desktop app started from Finder gets PATH=/usr/bin:/bin:/usr/sbin:/sbin, without these.
+    "/usr/local/bin",
+    "/opt/homebrew/bin",
+    "/Applications/Docker.app/Contents/Resources/bin",
+    os.path.expanduser("~/.docker/bin"),
+    "/usr/bin",
+    r"C:\Program Files\Docker\Docker\resources\bin",
+]
+
+
+def find_docker(name: str = "docker", extra_dirs: list[str] | None = None) -> str:
+    """Absolute path of the docker CLI from PATH or the usual install folders; `name` if none."""
+    dirs = extra_dirs if extra_dirs is not None else DOCKER_DIRS
+    return shutil.which(name, path=os.pathsep.join([os.environ.get("PATH", ""), *dirs])) or name
+
+
 class DockerSandbox(Sandbox):
     name = "docker"
     mount = "/work"
 
     def __init__(self, images: dict[str, str], docker_bin: str = "docker"):
         self.images = images
-        self.docker = docker_bin
+        self.docker = find_docker(docker_bin) if docker_bin == "docker" else docker_bin
         self._versions: list[str] | None = None
 
     def solc_versions(self) -> list[str]:
