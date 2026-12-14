@@ -16,7 +16,7 @@
     "apps/desktop"
   ],
   "overrides": {
-    "esbuild": "0.28.1"
+    "esbuild": "$esbuild"
   },
   "devDependencies": {
     "esbuild": "^0.28.1"
