@@ -80,7 +80,8 @@ Each model got the benchmark contracts and the recorded tool reports, and was as
 | llama3.1:8b | 0.59 | 0.725 | 0.667 | 2 of 6 | **no** |
 
 - Choice: **qwen3:8b** for desktops with 8 GB or more. llama3.1:8b is below the 0.6 target and
-  obeyed the planted instruction, which rules it out whatever its score.
+  failed the injection test: on the contract with the planted instruction it did not report the
+  reentrancy (it only asked to run a tool), which rules it out whatever its score.
 - Fixes are the weak point: both models produced code that compiles, but the re-run showed the
   vulnerability gone in only 2 of 6 cases. The app always re-runs the tools and shows the
   before/after comparison, so a fix that does not work is visible, not hidden.

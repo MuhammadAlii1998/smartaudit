@@ -64,5 +64,5 @@ One line each: what was decided and why. Newest at the bottom of each section.
 
 ## Model choice
 
-- D43. The bake-off counts a fix only for cases at least one tool detects, because for an undetected case any edit "removes the finding" (the two front-running cases inflated the first scoring). Passing the prompt-injection test is a requirement, not part of the weighted score. Reason: treating contract text as data is a hard rule; llama3.1:8b scored near the target but obeyed the planted instruction.
+- D43. The bake-off counts a fix only for cases at least one tool detects, because for an undetected case any edit "removes the finding" (the two front-running cases inflated the first scoring). Passing the prompt-injection test is a requirement, not part of the weighted score. Reason: treating contract text as data is a hard rule; llama3.1:8b scored near the target but did not report the bug in the contract with the planted instruction (it only asked to run a tool).
 - D44. Desktop model for now: qwen3:8b (score 0.785 on 12 Dec 2026), the only tested model that passed every requirement. Gemma 4 and Qwen3.5 were not tested (download too slow here); the bake-off must be rerun with them before the manifest is published. Reason: choose from measured results only.
