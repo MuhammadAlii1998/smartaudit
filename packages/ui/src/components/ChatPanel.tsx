@@ -14,9 +14,11 @@ interface Props {
   engineUnavailable?: string;
   ctx: AssistantContext | null;
   onEvent(e: AssistantEvent): void;
+  /** Called when a model is loaded and can answer (used to start the AI review). */
+  onReady?(engine: ChatEngine): void;
 }
 
-export function ChatPanel({ engine: defaultEngine, engineUnavailable, ctx, onEvent }: Props) {
+export function ChatPanel({ engine: defaultEngine, engineUnavailable, ctx, onEvent, onReady }: Props) {
   const [engine, setEngine] = useState<ChatEngine | null>(defaultEngine);
   const [loaded, setLoaded] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
@@ -49,6 +51,7 @@ export function ChatPanel({ engine: defaultEngine, engineUnavailable, ctx, onEve
     try {
       await engine.load((t, f) => setProgress(`${t} (${Math.round(f * 100)}%)`));
       setLoaded(true);
+      onReady?.(engine);
       setProgress(null);
     } catch (e) {
       setError((e as Error).message);
@@ -183,6 +186,7 @@ export function ChatPanel({ engine: defaultEngine, engineUnavailable, ctx, onEve
           onUse={(eng) => {
             setEngine(eng);
             setLoaded(true);
+            onReady?.(eng);
             setByokOpen(false);
           }}
         />

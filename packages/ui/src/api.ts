@@ -1,10 +1,10 @@
-import type { AuditState, CompileResult, Report, SourceFile, ToolName } from "./types";
+import type { AuditState, CompileResult, Depth, Report, SourceFile, ToolName } from "./types";
 
 /** The analysis service: the project's server (web) or the local sidecar (desktop). */
 export interface AnalysisClient {
   readonly kind: "web" | "desktop";
   info(): Promise<{ privacy_notice: string; mode: string }>;
-  audit(files: SourceFile[], tools: ToolName[], onState: (s: AuditState) => void, signal?: AbortSignal): Promise<Report>;
+  audit(files: SourceFile[], tools: ToolName[], onState: (s: AuditState) => void, signal?: AbortSignal, depth?: Depth): Promise<Report>;
   compile(files: SourceFile[]): Promise<CompileResult>;
 }
 
@@ -52,11 +52,11 @@ export class HttpAnalysisClient implements AnalysisClient {
     return this.req<{ privacy_notice: string; mode: string }>("/api/info");
   }
 
-  async audit(files: SourceFile[], tools: ToolName[], onState: (s: AuditState) => void, signal?: AbortSignal) {
+  async audit(files: SourceFile[], tools: ToolName[], onState: (s: AuditState) => void, signal?: AbortSignal, depth: Depth = "full") {
     const turnstile_token = this.getTurnstileToken ? await this.getTurnstileToken() : undefined;
     const job = await this.req<AuditState>("/api/audits", {
       method: "POST",
-      body: JSON.stringify({ files, tools, turnstile_token }),
+      body: JSON.stringify({ files, tools, depth, turnstile_token }),
     });
     try {
       for (;;) {

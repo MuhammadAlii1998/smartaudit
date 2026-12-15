@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
-import type { SourceFile, ToolName } from "../types";
+import type { Depth, SourceFile, ToolName } from "../types";
 import { TOOLS } from "../types";
 
 interface Props {
   mode: "web" | "desktop";
   privacyNotice: string;
   busy: boolean;
-  onSubmit(files: SourceFile[], tools: ToolName[]): void;
+  onSubmit(files: SourceFile[], tools: ToolName[], depth: Depth): void;
 }
 
 const EXAMPLE = `// SPDX-License-Identifier: MIT
@@ -33,6 +33,7 @@ export function UploadPanel({ mode, privacyNotice, busy, onSubmit }: Props) {
   const [paste, setPaste] = useState("");
   const [pasteName, setPasteName] = useState("Contract.sol");
   const [tools, setTools] = useState<ToolName[]>([...TOOLS]);
+  const [depth, setDepth] = useState<Depth>("quick");
   const [error, setError] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -57,7 +58,7 @@ export function UploadPanel({ mode, privacyNotice, busy, onSubmit }: Props) {
     if (!all.length) return setError("Paste a contract or upload .sol files.");
     if (!tools.length) return setError("Choose at least one tool.");
     setError(null);
-    onSubmit(all, tools);
+    onSubmit(all, tools, depth);
   }
 
   return (
@@ -121,6 +122,18 @@ export function UploadPanel({ mode, privacyNotice, busy, onSubmit }: Props) {
             {t === "mythril" && <span className="hint"> (slow)</span>}
           </label>
         ))}
+      </fieldset>
+
+      <fieldset className="depth">
+        <legend>Depth</legend>
+        <label>
+          <input type="radio" name="depth" value="quick" checked={depth === "quick"} onChange={() => setDepth("quick")} /> Quick audit
+          <span className="hint"> Slither's results in seconds; Mythril and Echidna with shorter limits (usually under a minute, at most about 2½).</span>
+        </label>
+        <label>
+          <input type="radio" name="depth" value="full" checked={depth === "full"} onChange={() => setDepth("full")} /> Full audit
+          <span className="hint"> Deeper Mythril search and 20,000 Echidna runs (up to 5 minutes). Use it before a release.</span>
+        </label>
       </fieldset>
 
       {error && (

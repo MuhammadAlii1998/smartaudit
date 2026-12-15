@@ -88,6 +88,13 @@ before it can be used. It is never chosen automatically.
 
 ### 5. Your own adapter and chat history never leave the device
 
+The AI review uses the same model as the chat: the browser model on the web, the local model on
+the desktop. If you chose an external model with your own key (rule 4), the review does not start
+by itself; it waits for you to press "Send the contract to … for a review".
+
+Reports of the current session are kept in the page's memory, so the same audit is not run twice.
+They are not written to browser storage and are gone when you close the page.
+
 The chat history is kept in memory only and is gone when you close the page or the app. No code
 path sends it anywhere, and the knowledge package format cannot hold it (rule 1). Desktop audits
 (files and report) are saved in the encrypted store, where you can open or delete them. Withdrawal

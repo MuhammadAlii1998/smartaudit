@@ -30,6 +30,34 @@ class QuotaExceeded(Exception):
     pass
 
 
+# One audit runs three tools at once, each with one CPU; Mythril and Echidna may use 2 GB each.
+CPUS_PER_AUDIT = 3
+GB_PER_AUDIT = 5
+
+
+def _total_memory_gb() -> float | None:
+    try:
+        return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024**3
+    except (ValueError, OSError, AttributeError):
+        return None
+
+
+def worker_count(setting: int | str | None = None, cpus: int | None = None, mem_gb: float | None = None) -> int:
+    """How many audits run at a time: SMARTAUDIT_WORKERS, else tools.json queue.workers.
+
+    "auto" fits as many audits as both the CPUs and the memory allow, and never fewer than one.
+    """
+    if setting is None:
+        setting = os.environ.get("SMARTAUDIT_WORKERS") or tools_config()["queue"].get("workers", 1)
+    if str(setting) != "auto":
+        return max(1, int(setting))
+    cpus = cpus if cpus is not None else (os.cpu_count() or 1)
+    mem_gb = mem_gb if mem_gb is not None else _total_memory_gb()
+    by_cpu = cpus // CPUS_PER_AUDIT
+    by_mem = int(mem_gb // GB_PER_AUDIT) if mem_gb else by_cpu
+    return max(1, min(by_cpu, by_mem))
+
+
 def client_hash(client_id: str) -> str:
     return hashlib.sha256((_SALT + client_id).encode()).hexdigest()[:32]
 
@@ -40,6 +68,7 @@ class Job:
     client: str
     files: list[SourceFile] | None
     tools: list[str]
+    depth: str = "full"
     status: str = "queued"  # queued | running | done | error
     created: float = field(default_factory=time.time)
     finished: float | None = None
@@ -63,7 +92,7 @@ class JobStore:
         )
         self._db.commit()
         self._stop = threading.Event()
-        n = workers or tools_config()["queue"]["workers"]
+        n = workers or worker_count()
         self._threads = [threading.Thread(target=self._work, daemon=True) for _ in range(n)]
         for t in self._threads:
             t.start()
@@ -87,11 +116,11 @@ class JobStore:
 
     # ------------------------------------------------------------------ api
 
-    def submit(self, client_id: str, files: list[SourceFile], tools: list[str]) -> Job:
+    def submit(self, client_id: str, files: list[SourceFile], tools: list[str], depth: str = "full") -> Job:
         client = client_hash(client_id)
         with self._lock:
             self.check_quota(client)
-            job = Job(id=uuid.uuid4().hex, client=client, files=files, tools=tools)
+            job = Job(id=uuid.uuid4().hex, client=client, files=files, tools=tools, depth=depth)
             self._jobs[job.id] = job
             self._db.execute(
                 "INSERT INTO jobs (id, client, created, status, tools) VALUES (?, ?, ?, ?, ?)",
@@ -151,7 +180,7 @@ class JobStore:
                     job.tool_status[tool] = r
 
             try:
-                report = self._analyse(files, tools=job.tools, on_update=on_update)
+                report = self._analyse(files, tools=job.tools, on_update=on_update, depth=job.depth)
                 with self._lock:
                     job.report, job.status = report, "done"
             except Exception as e:  # noqa: BLE001

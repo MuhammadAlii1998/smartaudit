@@ -13,16 +13,16 @@ from .classify import (
     mythril_class,
     slither_class,
 )
-from .config import tools_config
+from .config import tool_settings, tools_config
 from .sandbox import ExecResult, Limits, Sandbox
 from .schema import Finding, ToolResult, VulnClass
 
 MAX_RAW = 200_000  # characters of raw output kept for the UI
 
 
-def limits_for(tool: str) -> Limits:
+def limits_for(tool: str, depth: str = "full") -> Limits:
     cfg = tools_config()
-    t = cfg["tools"][tool]
+    t = tool_settings(tool, depth)
     return Limits(
         timeout_s=t["timeout_s"],
         memory=t["memory"],
@@ -152,22 +152,22 @@ def run_slither(sb: Sandbox, ws: Path, target_rel: str, solc_version: str) -> To
 # --------------------------------------------------------------------------- Mythril
 
 
-def mythril_execution_timeout(n_contracts: int) -> int:
+def mythril_execution_timeout(n_contracts: int, depth: str = "full") -> int:
     """Mythril's execution timeout applies to each contract in the file, while the sandbox's
     wall-clock limit covers the whole run; split 80% of the latter between the contracts."""
-    t = tools_config()["tools"]["mythril"]
+    t = tool_settings("mythril", depth)
     share = int(t["timeout_s"] * 0.8 / max(1, n_contracts))
     return max(15, min(t["execution_timeout_s"], share))
 
 
-def mythril_argv(sb: Sandbox, target_rel: str, n_contracts: int = 1) -> list[str]:
-    t = tools_config()["tools"]["mythril"]
+def mythril_argv(sb: Sandbox, target_rel: str, n_contracts: int = 1, depth: str = "full") -> list[str]:
+    t = tool_settings("mythril", depth)
     # `-o json` (v1) reports contract, function, line and the exploit transaction sequence.
     # `jsonv2` was tried first: its locations are bytecode addresses, unusable for lines.
     return [
         "myth", "analyze", sb.path(target_rel),
         "-o", "json",
-        "--execution-timeout", str(mythril_execution_timeout(n_contracts)),
+        "--execution-timeout", str(mythril_execution_timeout(n_contracts, depth)),
         "--max-depth", str(t["max_depth"]),
     ]  # fmt: skip
 
@@ -241,12 +241,13 @@ def enclosing(source: str, line: int) -> tuple[str | None, str | None]:
 
 
 def run_mythril(
-    sb: Sandbox, ws: Path, target_rel: str, solc_version: str, sources: dict[str, str], n_contracts: int = 1
+    sb: Sandbox, ws: Path, target_rel: str, solc_version: str, sources: dict[str, str], n_contracts: int = 1,
+    depth: str = "full",
 ) -> ToolResult:
     if not sb.available("mythril"):
         return ToolResult(tool="mythril", status="unavailable", message="Mythril is not installed in this sandbox.")
-    argv = mythril_argv(sb, target_rel, n_contracts)
-    r = sb.run("mythril", argv, ws, limits_for("mythril"), env={"SOLC_VERSION": solc_version})
+    argv = mythril_argv(sb, target_rel, n_contracts, depth)
+    r = sb.run("mythril", argv, ws, limits_for("mythril", depth), env={"SOLC_VERSION": solc_version})
     status, msg = _status_from(r)
     result = ToolResult(tool="mythril", status=status, duration_s=r.duration_s, command=argv, raw_output=_raw(r), message=msg)
     if status != "ok":
@@ -265,8 +266,8 @@ def run_mythril(
 # --------------------------------------------------------------------------- Echidna
 
 
-def echidna_config_yaml(seed: int = 1) -> str:
-    t = tools_config()["tools"]["echidna"]
+def echidna_config_yaml(seed: int = 1, depth: str = "full") -> str:
+    t = tool_settings("echidna", depth)
     return "\n".join([
         f"testLimit: {t['test_limit']}",
         f"seqLen: {t['seq_len']}",

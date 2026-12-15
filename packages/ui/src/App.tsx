@@ -1,13 +1,22 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { AnalysisClient } from "./api";
 import type { AssistantContext, AssistantEvent } from "./assistant";
 import { applyFix } from "./compare";
+import { AiReview, type ReviewState } from "./components/AiReview";
 import { ChatPanel } from "./components/ChatPanel";
 import { FixPanel } from "./components/FixView";
 import { ResultsView } from "./components/Results";
 import { UploadPanel } from "./components/UploadPanel";
 import type { ChatEngine } from "./llm";
-import type { AuditState, CompileResult, Report, SourceFile, ToolName, ToolResult } from "./types";
+import { checkReview, mergedAgreement, runReview, type AiIssue } from "./review";
+import { TOOLS, type AuditState, type CompileResult, type Depth, type MergedFinding, type Report, type SourceFile, type ToolName, type ToolResult } from "./types";
+
+/** Reports of this session, so the same files are not audited twice. Memory only, never stored. */
+const MAX_CACHED = 20;
+function cacheKey(files: SourceFile[], tools: ToolName[], depth: Depth): string {
+  const fs = [...files].sort((a, b) => a.path.localeCompare(b.path)).map((f) => [f.path, f.content]);
+  return JSON.stringify([fs, [...tools].sort(), depth]);
+}
 
 export interface ConsentSlotProps {
   files: SourceFile[];
@@ -33,6 +42,15 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
   const [notice, setNotice] = useState<string>("");
   const [files, setFiles] = useState<SourceFile[] | null>(null);
   const [live, setLive] = useState<Partial<Record<ToolName, ToolResult>>>({});
+  const [liveMerged, setLiveMerged] = useState<MergedFinding[]>([]);
+  const [requested, setRequested] = useState<ToolName[]>(TOOLS);
+  const [depth, setDepth] = useState<Depth>("quick");
+  const [reused, setReused] = useState<Date | null>(null);
+  const cache = useRef(new Map<string, { report: Report; at: Date }>());
+  const [readyEngine, setReadyEngine] = useState<ChatEngine | null>(null);
+  const [aiIssues, setAiIssues] = useState<AiIssue[]>([]);
+  const [review, setReview] = useState<Omit<ReviewState, "issues">>({ status: "waiting-model" });
+  const reviewRun = useRef(0);
   const [report, setReport] = useState<Report | null>(null);
   const [queuePos, setQueuePos] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -56,22 +74,49 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
       );
   }, [client]);
 
+  /** Run the tools, or return this session's earlier report of the same files, tools and depth. */
+  const runTools = useCallback(
+    async (f: SourceFile[], tools: ToolName[], d: Depth, onState: (s: AuditState) => void, force = false) => {
+      const key = cacheKey(f, tools, d);
+      const hit = cache.current.get(key);
+      if (hit && !force) return { report: hit.report, reusedAt: hit.at };
+      const report = await client.audit(f, tools, onState, undefined, d);
+      cache.current.delete(key);
+      cache.current.set(key, { report, at: new Date() });
+      if (cache.current.size > MAX_CACHED) cache.current.delete(cache.current.keys().next().value!);
+      return { report, reusedAt: null };
+    },
+    [client],
+  );
+
   const audit = useCallback(
-    async (f: SourceFile[], tools: ToolName[]) => {
+    async (f: SourceFile[], tools: ToolName[], d: Depth = "quick", force = false) => {
       setBusy(true);
       setError(null);
       setFiles(f);
+      setRequested(tools);
+      setDepth(d);
+      setReused(null);
       setReport(null);
       setLive({});
+      setLiveMerged([]);
       setProposal(null);
       setAfter(null);
       try {
-        const r = await client.audit(f, tools, (s: AuditState) => {
-          setLive(s.tools);
-          setQueuePos(s.status === "queued" ? s.position : 0);
-        });
+        const { report: r, reusedAt } = await runTools(
+          f,
+          tools,
+          d,
+          (s: AuditState) => {
+            setLive(s.tools);
+            setLiveMerged(s.merged ?? []);
+            setQueuePos(s.status === "queued" ? s.position : 0);
+          },
+          force,
+        );
         setReport(r);
-        onAudit?.(f, r);
+        setReused(reusedAt);
+        if (!reusedAt) onAudit?.(f, r);
       } catch (e) {
         setError((e as Error).message);
       } finally {
@@ -79,8 +124,44 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
         setQueuePos(0);
       }
     },
-    [client],
+    [runTools, onAudit],
   );
+
+  // ---- AI review: starts with the audit when a local model is loaded; never mixed into the scores.
+  const startReview = useCallback(
+    async (f: SourceFile[], eng: ChatEngine) => {
+      const id = ++reviewRun.current;
+      setAiIssues([]);
+      setReview({ status: "running", model: eng.label });
+      const t0 = performance.now();
+      try {
+        const issues = await runReview(eng, f);
+        if (id !== reviewRun.current) return;
+        setAiIssues(issues);
+        setReview({ status: "done", model: eng.label, seconds: (performance.now() - t0) / 1000 });
+      } catch (e) {
+        if (id !== reviewRun.current) return;
+        setReview({ status: "error", model: eng.label, error: (e as Error).message });
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    reviewRun.current++;
+    setAiIssues([]);
+    if (!files) return;
+    if (!engine && !readyEngine) setReview({ status: "no-model" });
+    else if (!readyEngine) setReview({ status: "waiting-model" });
+    else if (readyEngine.external) setReview({ status: "needs-consent", model: readyEngine.label });
+    else void startReview(files, readyEngine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [files, readyEngine]);
+
+  const toolFindings = useMemo(() => Object.values(report?.tools ?? live).flatMap((r) => r?.findings ?? []), [report, live]);
+  const checkedIssues = useMemo(() => checkReview(aiIssues, toolFindings), [aiIssues, toolFindings]);
+  const aiAgrees = useMemo(() => mergedAgreement(aiIssues, report?.merged ?? liveMerged), [aiIssues, report, liveMerged]);
+  const pending = report ? [] : requested.filter((t) => !live[t] || ["queued", "running"].includes(live[t]!.status));
 
   const ctx: AssistantContext | null = useMemo(() => {
     if (!files || !report) return null;
@@ -88,10 +169,10 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
       files,
       report,
       proposal,
-      runTools: (tools, fs) => client.audit(fs, tools, () => undefined),
+      runTools: async (tools, fs) => (await runTools(fs, tools, depth, () => undefined)).report,
       compile: (fs) => client.compile(fs),
     };
-  }, [files, report, proposal, client]);
+  }, [files, report, proposal, client, runTools, depth]);
 
   const onEvent = useCallback((e: AssistantEvent) => {
     if (e.type === "proposal") {
@@ -106,7 +187,8 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
     if (!proposal) return;
     setRerunning(true);
     try {
-      setAfter(await client.audit(proposal, ["slither", "mythril", "echidna"], () => undefined));
+      // Same depth as the original audit, so the before/after comparison is fair.
+      setAfter((await runTools(proposal, TOOLS, depth, () => undefined)).report);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -141,7 +223,15 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
                 </button>
                 {busy && (
                   <span role="status" aria-live="polite">
-                    {queuePos > 0 ? `Waiting in the queue (position ${queuePos})…` : "Running the tools…"}
+                    {queuePos > 0 ? `Waiting in the queue (position ${queuePos})…` : `${depth === "quick" ? "Quick" : "Full"} audit: running the tools…`}
+                  </span>
+                )}
+                {reused && !busy && (
+                  <span className="reused" role="status">
+                    Same files as the audit at {reused.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}: result reused.{" "}
+                    <button type="button" className="link" onClick={() => audit(files, requested, depth, true)}>
+                      Run again
+                    </button>
                   </span>
                 )}
                 <span className="muted">{files.map((f) => f.path).join(", ")}</span>
@@ -149,7 +239,25 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
               <ResultsView
                 report={report}
                 live={live}
+                liveMerged={liveMerged}
+                requested={requested}
+                aiAgrees={aiAgrees}
                 extra={[
+                  {
+                    id: "ai",
+                    title: (
+                      <>
+                        AI review {review.status === "running" && <span className="dot status-running" aria-label="Running…" />}
+                      </>
+                    ),
+                    body: (
+                      <AiReview
+                        state={{ ...review, issues: checkedIssues }}
+                        pending={pending}
+                        onRun={() => files && readyEngine && startReview(files, readyEngine)}
+                      />
+                    ),
+                  },
                   {
                     id: "fix",
                     title: "Fix and compare",
@@ -179,7 +287,7 @@ export function App({ client, engine, engineUnavailable, consentSlot, header, on
           )}
         </div>
         <aside className="side-col">
-          <ChatPanel engine={engine} engineUnavailable={engineUnavailable} ctx={ctx} onEvent={onEvent} />
+          <ChatPanel engine={engine} engineUnavailable={engineUnavailable} ctx={ctx} onEvent={onEvent} onReady={setReadyEngine} />
         </aside>
       </main>
     </div>

@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- **Quick audit** (new default): Mythril and Echidna run with shorter limits. On the benchmark the
+  ten files took 414 s instead of 901 s and the merged report found the same cases; Mythril alone
+  missed one case that Slither still finds (`benchmarks/golden/QUICK.md`). **Full audit** is one click away.
+- Results appear as each tool finishes, and the merged ranking is shown (marked provisional)
+  while Mythril and Echidna are still running. Slither's findings arrive in about a second.
+- **AI review** tab: the local or browser model reads the contract and lists suspected issues,
+  labelled "AI opinion, not verified". Items a tool confirms are marked and listed first; the merged
+  report shows "AI review agrees" on those findings. It never changes the scores (D47).
+- Auditing the same files again in a session shows the earlier result at once, with "Run again".
+- The server runs several audits at a time when it has the CPUs and memory (`workers: auto`).
+
 ## 0.1.0 (14 Dec 2026)
 
 First public release of the SmartAudit desktop app.

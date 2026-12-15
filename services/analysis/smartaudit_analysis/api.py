@@ -13,7 +13,7 @@ from __future__ import annotations
 import logging
 import os
 import time
-from typing import Annotated
+from typing import Annotated, Literal
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -24,7 +24,8 @@ from . import pipeline
 from .config import tools_config
 from .jobs import JobStore, QuotaExceeded
 from .pipeline import ALL_TOOLS, InputError
-from .schema import CompileResult, Report, SourceFile, ToolResult
+from .merge import merge_findings
+from .schema import CompileResult, MergedFinding, Report, SourceFile, ToolResult
 
 MODE = os.environ.get("SMARTAUDIT_MODE", "web")
 log = logging.getLogger("smartaudit.access")
@@ -41,6 +42,7 @@ PRIVACY_NOTICE = (
 class AuditRequest(BaseModel):
     files: list[SourceFile] = Field(min_length=1)
     tools: list[str] = Field(default_factory=lambda: list(ALL_TOOLS))
+    depth: Literal["quick", "full"] = "full"
     turnstile_token: str | None = None
 
 
@@ -49,6 +51,8 @@ class AuditState(BaseModel):
     status: str
     position: int = 0
     tools: dict[str, ToolResult] = Field(default_factory=dict)
+    # While tools are still running: the merged ranking of the tools that have finished so far.
+    merged: list[MergedFinding] = Field(default_factory=list)
     report: Report | None = None
     error: str | None = None
 
@@ -129,7 +133,7 @@ def create_app(store: JobStore | None = None, analyse=None) -> FastAPI:
             raise HTTPException(422, "Choose at least one of slither, mythril, echidna.")
         try:
             pipeline.validate(body.files)
-            job = app.state.store.submit(cid, body.files, tools)
+            job = app.state.store.submit(cid, body.files, tools, body.depth)
         except InputError as e:
             raise HTTPException(422, str(e)) from None
         except QuotaExceeded as e:
@@ -141,9 +145,11 @@ def create_app(store: JobStore | None = None, analyse=None) -> FastAPI:
         job = app.state.store.get(job_id, cid)
         if not job:
             raise HTTPException(404, "No such audit (it may have expired).")
+        tools = dict(job.tool_status)
+        partial = [] if job.report is not None else merge_findings([f for r in tools.values() if r.status == "ok" for f in r.findings])
         return AuditState(
             id=job.id, status=job.status, position=job.position,
-            tools=dict(job.tool_status), report=job.report, error=job.error,
+            tools=tools, merged=partial, report=job.report, error=job.error,
         )  # fmt: skip
 
     @app.delete("/api/audits/{job_id}", status_code=204)

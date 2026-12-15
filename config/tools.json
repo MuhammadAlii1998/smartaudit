@@ -47,7 +47,7 @@
     "tmpfs_size": "256m"
   },
   "queue": {
-    "workers": 1,
+    "workers": "auto",
     "heavy_tools": [
       "mythril",
       "echidna"
@@ -55,6 +55,19 @@
     "max_jobs_per_user_per_hour": 6,
     "max_queued_per_user": 2,
     "max_upload_bytes": 524288,
-    "max_files": 20
+    "max_files": 20,
+    "_workers_comment": "auto: as many audits at a time as the CPUs (3 per audit) and memory (5 GB per audit) allow, at least 1. Override with SMARTAUDIT_WORKERS."
+  },
+  "quick": {
+    "_comment": "Quick audit: Slither unchanged; Mythril and Echidna with smaller limits. Measured on the benchmark in benchmarks/golden/QUICK.md.",
+    "mythril": {
+      "timeout_s": 150,
+      "execution_timeout_s": 45,
+      "max_depth": 12
+    },
+    "echidna": {
+      "timeout_s": 90,
+      "test_limit": 5000
+    }
   }
 }

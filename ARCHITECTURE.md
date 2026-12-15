@@ -60,8 +60,17 @@
    and the same function or lines within 3. It ranks them with
    `S = 0.4·severity/4 + 0.3·tools/3 + 0.3·evidence` (weights in `config/ranking.json`).
 5. `api.py` (web) queues jobs in `jobs.py`. Files and reports stay in memory, quotas apply per
-   client, and the SQLite database holds metadata only. In desktop mode the API binds 127.0.0.1
+   client, and the SQLite database holds metadata only. While a job runs, `GET /api/audits/{id}`
+   returns each tool's result as soon as it finishes plus the merged ranking of the finished
+   tools, so Slither's findings show in seconds. The number of audits run at a time is
+   `queue.workers` in `config/tools.json` (or `SMARTAUDIT_WORKERS`); `auto` fits as many as the
+   CPUs (3 per audit) and memory (5 GB per audit) allow. In desktop mode the API binds 127.0.0.1
    and mounts `desktop_api.py` (store, model status, download, llama-server).
+
+Depth: a request carries `depth` = `quick` or `full` (default `full`; the interface defaults to
+quick). Quick applies the `quick` overrides in `config/tools.json` to Mythril (lower search depth
+and time) and Echidna (fewer test sequences); Slither is the same in both. Measured cost of quick
+mode on the benchmark: `benchmarks/golden/QUICK.md`.
 
 Each tool result has its own status: `ok`, `error`, `timeout`, `unavailable` or `skipped`, with a
 message. The interface shows it in that tool's tab, so one tool failing never hides the others.
@@ -75,6 +84,15 @@ message. The interface shows it in that tool's tab, so one tool failing never hi
 - Contract text is sent inside a data block with tag-like strings neutralised. Findings are listed
   as `[F1]`, `[F2]`… so answers can cite them. `checkCitations` marks paragraphs that cite nothing,
   or cite ids that do not exist, as unverified.
+- AI review (`packages/ui/src/review.ts`, tab "AI review"): when a local model is loaded, it reads
+  the contract alone (no tool output, so its opinion is independent) and answers in a fixed
+  one-line-per-issue format. Issues naming a function or line that does not exist are flagged. An
+  issue is "confirmed" only when a tool reports the same class at the same function or within 3
+  lines; confirmed issues are listed first, and the merged report marks findings the review also
+  reported. The review never enters the merged report or its score. WebLLM runs one generation at
+  a time, so the review and the chat queue for the model.
+- The interface keeps this session's reports in memory, keyed by files, tools and depth; the same
+  audit again shows the earlier result with a "Run again" button. Nothing is written to storage.
 - `propose_fix` compiles the new version. On failure the compiler errors go back to the model, up
   to 3 times. The "Re-run the three tools" button then audits the fixed version and
   `compareFindings` shows what was fixed, what remains and what is new.

@@ -4,6 +4,7 @@ export * from "./compare";
 export * from "./knowledge";
 export * from "./llm";
 export * from "./assistant";
+export * from "./review";
 export { App } from "./App";
 export type { AppProps, ConsentSlotProps } from "./App";
 export * from "./consent";

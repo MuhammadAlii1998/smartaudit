@@ -15,7 +15,11 @@ SRC = f"// {CANARY}\npragma solidity ^0.8.20;\ncontract {CANARY}Vault {{ functio
 H = {"X-Client-Id": "client-test-0001"}
 
 
-def fake_analyse(files, tools, on_update=None):
+SEEN_DEPTHS: list[str] = []
+
+
+def fake_analyse(files, tools, on_update=None, depth="full"):
+    SEEN_DEPTHS.append(depth)
     for t in tools:
         if on_update:
             on_update(t, ToolResult(tool=t, status="running"))
@@ -111,3 +115,54 @@ def test_info_has_privacy_notice(app):
     c = TestClient(app)
     notice = c.get("/api/info").json()["privacy_notice"]
     assert "no network" in notice and "deleted" in notice and "logs" in notice
+
+
+def test_depth_reaches_the_pipeline_and_is_checked(app):
+    c = TestClient(app)
+    SEEN_DEPTHS.clear()
+    for depth in ("quick", None):
+        body = {"files": [{"path": "V.sol", "content": SRC}], **({"depth": depth} if depth else {})}
+        wait_done(c, c.post("/api/audits", json=body, headers=H).json()["id"])
+    assert SEEN_DEPTHS == ["quick", "full"]  # full stays the default for older clients
+    bad = {"files": [{"path": "V.sol", "content": SRC}], "depth": "deep"}
+    assert c.post("/api/audits", json=bad, headers=H).status_code == 422
+
+
+def test_merged_ranking_is_shown_before_the_slow_tools_finish(tmp_path):
+    import threading
+
+    from smartaudit_analysis.schema import Finding
+
+    release = threading.Event()
+    hit = Finding(title="Reentrancy: reentrancy-eth", vuln_class="reentrancy", file="V.sol", line=4,
+                  contract="V", function="f", severity=4, evidence="e", tool="slither", check="reentrancy-eth")  # fmt: skip
+
+    def slow(files, tools, on_update=None, depth="full"):
+        on_update("slither", ToolResult(tool="slither", status="ok", findings=[hit]))
+        on_update("mythril", ToolResult(tool="mythril", status="running"))
+        release.wait(5)
+        return Report(compile=CompileResult(ok=True, solc_version="0.8.26"), tools={}, merged=[])
+
+    store = JobStore(str(tmp_path / "j.sqlite3"), slow, workers=1)
+    c = TestClient(create_app(store=store))
+    jid = c.post("/api/audits", json={"files": [{"path": "V.sol", "content": SRC}]}, headers=H).json()["id"]
+    for _ in range(100):
+        st = c.get(f"/api/audits/{jid}", headers=H).json()
+        if st["merged"]:
+            break
+        time.sleep(0.02)
+    assert st["status"] == "running" and st["report"] is None
+    assert [m["tools"] for m in st["merged"]] == [["slither"]]
+    release.set()
+    assert wait_done(c, jid)["merged"] == []  # the final report carries its own ranking
+    store.shutdown()
+
+
+@pytest.mark.parametrize(
+    "setting,cpus,mem,expected",
+    [(2, 64, 256, 2), ("auto", 2, 8, 1), ("auto", 12, 64, 4), ("auto", 16, 12, 2), ("auto", 64, 1024, 21)],
+)
+def test_worker_count(setting, cpus, mem, expected):
+    from smartaudit_analysis.jobs import worker_count
+
+    assert worker_count(setting, cpus=cpus, mem_gb=mem) == expected

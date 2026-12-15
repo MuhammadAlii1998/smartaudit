@@ -149,3 +149,14 @@ a.button:hover { border-color: var(--accent); }
   padding: 0.55rem 0; border-bottom: 1px solid var(--line);
 }
 .download-list a { overflow-wrap: anywhere; }
+
+/* Quick/Full depth, provisional ranking, AI review */
+fieldset.depth { border: 1px solid var(--line); border-radius: var(--radius); margin: 0.75rem 0; display: grid; gap: 0.4rem; }
+fieldset.depth .hint { display: block; margin-left: 1.6rem; }
+.provisional { border-left: 4px solid var(--med); padding: 0.4rem 0.6rem; background: var(--bg); border-radius: 0 var(--radius) var(--radius) 0; }
+.note-ai { border: 1px dashed var(--med); padding: 0.5rem 0.7rem; border-radius: var(--radius); }
+.badge.confirmed { border-color: var(--ok); color: var(--ok); margin-left: 0.4rem; }
+.badge.unconfirmed { color: var(--muted); margin-left: 0.4rem; }
+.badge.ai { border-color: var(--med); color: var(--med); margin-left: 0.4rem; }
+.ai-review .findings .badge.warn { margin-left: 0.4rem; }
+.reused { color: var(--muted); }

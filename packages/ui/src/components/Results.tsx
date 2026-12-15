@@ -106,11 +106,29 @@ export function ToolTab({ tool, result }: { tool: ToolName; result?: ToolResult 
   );
 }
 
-export function MergedReport({ merged, showInfo }: { merged: MergedFinding[]; showInfo?: boolean }) {
+export function MergedReport({
+  merged,
+  showInfo,
+  pending = [],
+  aiAgrees,
+}: {
+  merged: MergedFinding[];
+  showInfo?: boolean;
+  /** Tools still running: the ranking is provisional until they finish. */
+  pending?: ToolName[];
+  /** Merged finding ids that the AI review also reported. */
+  aiAgrees?: Set<string>;
+}) {
   const [all, setAll] = useState(!!showInfo);
   const rows = merged.filter((m) => all || m.severity >= 2);
   return (
     <div className="merged" data-testid="merged-report">
+      {pending.length > 0 && (
+        <p className="provisional" role="status" data-testid="provisional">
+          Ranking so far. {pending.map((t) => t[0].toUpperCase() + t.slice(1)).join(" and ")} {pending.length > 1 ? "are" : "is"} still running; findings
+          and scores update when {pending.length > 1 ? "they finish" : "it finishes"}.
+        </p>
+      )}
       <p className="muted">
         Ranked by S = 0.4·severity/4 + 0.3·tools/3 + 0.3·(exploit trace or failed invariant). Duplicates across tools are merged.
       </p>
@@ -142,6 +160,7 @@ export function MergedReport({ merged, showInfo }: { merged: MergedFinding[]; sh
                     <span className="sev">{severityLabel(m.severity)}</span> {CLASS_LABEL[m.vuln_class]}
                     <div className="muted">{m.title}</div>
                     {m.exploit_backed && <span className="badge evidence">exploit-backed</span>}
+                    {aiAgrees?.has(m.id) && <span className="badge ai">AI review agrees</span>}
                   </td>
                   <td>
                     {m.contract}
@@ -160,8 +179,25 @@ export function MergedReport({ merged, showInfo }: { merged: MergedFinding[]; sh
   );
 }
 
-export function ResultsView({ report, live, extra }: { report: Report | null; live: Partial<Record<ToolName, ToolResult>>; extra?: { id: string; title: string; body: ReactNode }[] }) {
+export function ResultsView({
+  report,
+  live,
+  liveMerged = [],
+  requested = TOOLS,
+  aiAgrees,
+  extra,
+}: {
+  report: Report | null;
+  live: Partial<Record<ToolName, ToolResult>>;
+  /** The server's ranking of the tools finished so far, shown until the full report arrives. */
+  liveMerged?: MergedFinding[];
+  requested?: ToolName[];
+  aiAgrees?: Set<string>;
+  extra?: { id: string; title: ReactNode; body: ReactNode }[];
+}) {
   const tools = report?.tools ?? live;
+  const pending = report ? [] : requested.filter((t) => !tools[t] || ["queued", "running"].includes(tools[t]!.status));
+  const anyDone = requested.some((t) => tools[t] && !["queued", "running"].includes(tools[t]!.status));
   return (
     <section className="panel results" aria-label="Results">
       {report && !report.compile.ok && (
@@ -173,7 +209,17 @@ export function ResultsView({ report, live, extra }: { report: Report | null; li
       <Tabs
         label="Audit results"
         tabs={[
-          { id: "merged", title: "Merged report", body: report ? <MergedReport merged={report.merged} /> : <p className="muted">The merged report appears when all tools finish.</p> },
+          {
+            id: "merged",
+            title: "Merged report",
+            body: report ? (
+              <MergedReport merged={report.merged} aiAgrees={aiAgrees} />
+            ) : anyDone ? (
+              <MergedReport merged={liveMerged} pending={pending} aiAgrees={aiAgrees} />
+            ) : (
+              <p className="muted">The ranking appears as soon as the first tool finishes (Slither usually takes a few seconds).</p>
+            ),
+          },
           ...TOOLS.map((t) => ({
             id: t,
             title: (

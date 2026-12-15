@@ -26,3 +26,17 @@ def ranking_config() -> dict:
 @lru_cache
 def tools_config() -> dict:
     return json.loads((config_dir() / "tools.json").read_text())
+
+
+DEPTHS = ("quick", "full")
+
+
+def tool_settings(tool: str, depth: str = "full") -> dict:
+    """A tool's settings from tools.json; for a quick audit, the `quick` overrides are applied."""
+    if depth not in DEPTHS:
+        raise ValueError(f"unknown audit depth {depth!r}")
+    cfg = tools_config()
+    base = dict(cfg["tools"][tool])
+    if depth == "quick":
+        base.update(cfg.get("quick", {}).get(tool, {}))
+    return base

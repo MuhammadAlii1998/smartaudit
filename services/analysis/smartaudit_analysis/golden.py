@@ -2,6 +2,7 @@
 
     python -m smartaudit_analysis.golden            # run and write benchmarks/golden/results.json + RESULTS.md
     python -m smartaudit_analysis.golden --check    # run and compare with the recorded results
+    python -m smartaudit_analysis.golden --depth quick   # quick limits; writes results-quick.json + QUICK.md
 
 A tool detects a case when it reports a finding of the case's class (severity >= 2) on the same
 contract and, when the case names one, the same function. Echidna invariants on the generated
@@ -39,20 +40,21 @@ def _matches(f: Finding, case: dict, user_harness: bool) -> bool:
     return f.contract == case["contract"] or f.contract is None
 
 
-def run(only: list[str] | None = None, save_reports: bool = True) -> dict:
+def run(only: list[str] | None = None, save_reports: bool = True, depth: str = "full") -> dict:
     cases = json.loads((GOLDEN / "cases.json").read_text())["files"]
-    out = {"generated": time.strftime("%Y-%m-%d"), "files": {}}
+    out = {"generated": time.strftime("%Y-%m-%d"), "depth": depth, "files": {}}
     for rel, file_cases in cases.items():
         if only and rel not in only:
             continue
         src = (BENCH / rel).read_text()
         t0 = time.time()
-        rep = analyse([SourceFile(path=Path(rel).name, content=src)], parallel=True)
+        rep = analyse([SourceFile(path=Path(rel).name, content=src)], parallel=True, depth=depth)
         user_harness = "function echidna_" in src
         entry = {
             "solc": rep.compile.solc_version,
             "seconds": round(time.time() - t0, 1),
             "tool_status": {t: (rep.tools[t].status if t in rep.tools else "missing") for t in TOOLS},
+            "tool_seconds": {t: rep.tools[t].duration_s for t in TOOLS if t in rep.tools},
             "cases": {},
         }
         for case in file_cases:
@@ -136,7 +138,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--depth", choices=["quick", "full"], default="full")
     a = ap.parse_args()
+    if a.depth == "quick":
+        # Measures what the quick limits miss compared with the recorded full run; reports are not saved.
+        results = run(a.only, save_reports=False, depth="quick")
+        (GOLDEN / "results-quick.json").write_text(json.dumps(results, indent=2) + "\n")
+        (GOLDEN / "QUICK.md").write_text(markdown(results).replace("# Golden results", "# Golden results, quick audit", 1))
+        print(markdown(results))
+        return
     results = run(a.only)
     if a.check:
         recorded = json.loads((GOLDEN / "results.json").read_text())

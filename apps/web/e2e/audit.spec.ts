@@ -27,7 +27,7 @@ interface Seen {
   bodies: { method: string; url: string; body: string }[];
 }
 
-async function mockServices(page: Page, opts: { contribStatus?: number } = {}): Promise<Seen> {
+async function mockServices(page: Page, opts: { contribStatus?: number; progressive?: boolean } = {}): Promise<Seen> {
   const seen: Seen = { hosts: new Set(), bodies: [] };
   page.on("request", (r: Request) => {
     const u = new URL(r.url());
@@ -36,6 +36,7 @@ async function mockServices(page: Page, opts: { contribStatus?: number } = {}): 
   });
   let audits = 0;
   const reports: Record<string, unknown> = {};
+  const polls: Record<string, number> = {};
   await page.route("http://api.test/api/info", (r) => r.fulfill({ json: { mode: "web", privacy_notice: "Your contract is sent to the SmartAudit server only to run the tools. No network, deleted after the run, no contract text in logs." } }));
   await page.route("http://api.test/api/audits", async (r) => {
     const body = r.request().postDataJSON();
@@ -47,8 +48,15 @@ async function mockServices(page: Page, opts: { contribStatus?: number } = {}): 
   await page.route(/http:\/\/api\.test\/api\/audits\/job\d+$/, async (r) => {
     if (r.request().method() === "DELETE") return r.fulfill({ status: 204, body: "" });
     const id = r.request().url().split("/").pop()!;
-    const rep = reports[id] as { tools: unknown };
-    await r.fulfill({ json: { id, status: "done", position: 0, tools: rep.tools, report: rep, error: null } });
+    const rep = reports[id] as { tools: Record<string, unknown>; merged: { tools: string[] }[] };
+    polls[id] = (polls[id] ?? 0) + 1;
+    if (opts.progressive && polls[id] <= 3) {
+      // Slither has finished; Mythril and Echidna are still running.
+      const tools = { slither: rep.tools.slither, mythril: { tool: "mythril", status: "running", duration_s: 0, command: [], raw_output: "", message: "", findings: [] } };
+      const merged = rep.merged.filter((m) => m.tools.includes("slither")).map((m) => ({ ...m, tools: ["slither"] }));
+      return r.fulfill({ json: { id, status: "running", position: 0, tools, merged, report: null, error: null } });
+    }
+    await r.fulfill({ json: { id, status: "done", position: 0, tools: rep.tools, merged: [], report: rep, error: null } });
   });
   await page.route("http://api.test/api/compile", (r) =>
     r.fulfill({ json: { ok: true, solc_version: "0.8.39", errors: [], warnings: [], contracts: ["Reentrancy.sol:ReentrancyVault"], deployable: [] } }),
@@ -60,8 +68,13 @@ async function mockServices(page: Page, opts: { contribStatus?: number } = {}): 
   return seen;
 }
 
-async function injectEngine(page: Page, replies: string[]) {
-  await page.addInitScript((rs: string[]) => {
+const REVIEW_REPLY = [
+  "ISSUE | reentrancy | ReentrancyVault.withdraw | 17 | high | Sends ETH before clearing the balance, so a contract can re-enter withdraw.",
+  "ISSUE | access_control | ReentrancyVault.sweep | - | medium | Invented by the model: there is no sweep function.",
+].join("\n");
+
+async function injectEngine(page: Page, replies: string[], review = REVIEW_REPLY) {
+  await page.addInitScript(([rs, rv]: [string[], string]) => {
     const queue = [...rs];
     (window as unknown as Record<string, unknown>).__SMARTAUDIT_TEST_ENGINE__ = {
       id: "scripted",
@@ -69,14 +82,19 @@ async function injectEngine(page: Page, replies: string[]) {
       external: false,
       contractBudget: 40000,
       load: async () => undefined,
-      complete: async () => queue.shift() ?? "Nothing more to add [F1].",
+      // AI review requests get their own answer, so they never consume the chat script.
+      complete: async (m: { content: string }[]) => (m[0]?.content.includes("ISSUE | <class>") ? rv : (queue.shift() ?? "Nothing more to add [F1].")),
     };
-  }, replies);
+  }, [replies, review] as [string[], string]);
 }
 
 async function runAudit(page: Page) {
   await page.goto("/");
   await expect(page.getByTestId("privacy-notice")).toContainText("no contract text in logs");
+  await fillAndRun(page);
+}
+
+async function fillAndRun(page: Page) {
   await page.getByLabel("File name for the pasted contract").fill("Reentrancy.sol");
   await page.locator("#paste").fill(CONTRACT);
   await page.getByRole("button", { name: "Run audit" }).click();
@@ -98,7 +116,59 @@ test("audit shows three tool tabs and a ranked merged report", async ({ page }) 
   // keyboard navigation between tabs
   await page.getByRole("tab", { name: /Echidna/ }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Fix and compare" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /AI review/ })).toHaveAttribute("aria-selected", "true");
+});
+
+test("quick audit is the default; full audit is one click away", async ({ page }) => {
+  const seen = await mockServices(page);
+  await injectEngine(page, []);
+  await runAudit(page);
+  await page.getByRole("button", { name: "New audit" }).click();
+  await page.getByLabel(/Full audit/).check();
+  await fillAndRun(page);
+  const depths = seen.bodies.filter((b) => b.url === "http://api.test/api/audits").map((b) => JSON.parse(b.body).depth);
+  expect(depths).toEqual(["quick", "full"]);
+});
+
+test("the ranking shows Slither's findings while Mythril and Echidna still run", async ({ page }) => {
+  await mockServices(page, { progressive: true });
+  await injectEngine(page, []);
+  await runAudit(page);
+  await expect(page.getByTestId("provisional")).toContainText("Mythril and Echidna are still running");
+  await expect(page.getByTestId("merged-report").locator("tbody tr").first()).toContainText("Reentrancy");
+  await expect(page.getByTestId("provisional")).toHaveCount(0, { timeout: 10_000 });
+  await expect(page.getByTestId("merged-report").locator("tbody tr").first()).toContainText("echidna, mythril, slither");
+});
+
+test("the AI review is labelled unverified and only tool-backed items count as confirmed", async ({ page }) => {
+  await mockServices(page);
+  await injectEngine(page, []);
+  await runAudit(page);
+  await page.getByRole("tab", { name: /AI review/ }).click();
+  const tab = page.getByTestId("ai-review");
+  await expect(tab).toContainText("Load the model");
+  await page.getByRole("button", { name: "Load the model" }).click();
+  await expect(tab).toContainText("AI opinion, not verified");
+  const items = tab.getByTestId("ai-issue");
+  await expect(items).toHaveCount(2);
+  await expect(items.first()).toContainText(/Confirmed by .*Slither/);
+  await expect(items.nth(1)).toContainText("Location not found in the code");
+  await page.getByRole("tab", { name: "Merged report" }).click();
+  await expect(page.getByTestId("merged-report").locator("tbody tr").first()).toContainText("AI review agrees");
+});
+
+test("auditing the same files again reuses the result", async ({ page }) => {
+  const seen = await mockServices(page);
+  await injectEngine(page, []);
+  await runAudit(page);
+  await page.getByRole("button", { name: "New audit" }).click();
+  await fillAndRun(page);
+  await expect(page.getByText("result reused")).toBeVisible();
+  expect(seen.bodies.filter((b) => b.url === "http://api.test/api/audits")).toHaveLength(1);
+  await page.getByRole("button", { name: "Run again" }).click();
+  await expect(page.getByText("result reused")).toHaveCount(0);
+  await expect(page.getByTestId("merged-report")).toBeVisible();
+  expect(seen.bodies.filter((b) => b.url === "http://api.test/api/audits")).toHaveLength(2);
 });
 
 test("chat explains with citations, proposes a fix, and the re-run is compared", async ({ page }) => {

@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import runners
 from .compile import compile_in, compile_inputs
-from .config import tools_config
+from .config import DEPTHS, tools_config
 from .echidna_templates import HARNESS_NAME, HARNESS_REL, build_harness
 from .merge import merge_findings
 from .pragma import parse_version
@@ -109,13 +109,13 @@ def _run_slither(sb: Sandbox, files: list[SourceFile], version: str) -> ToolResu
     return _combine("slither", results)
 
 
-def _run_mythril(sb: Sandbox, files: list[SourceFile], comp: CompileResult) -> ToolResult:
+def _run_mythril(sb: Sandbox, files: list[SourceFile], comp: CompileResult, depth: str = "full") -> ToolResult:
     sources = {f.path: f.content for f in files}
     results = []
     with workspace(files) as ws:
         for root in root_files(files):
             n = sum(1 for c in comp.deployable if c.rsplit(":", 1)[0] == root) or 1
-            r = runners.run_mythril(sb, ws, root, comp.solc_version or "", sources, n)
+            r = runners.run_mythril(sb, ws, root, comp.solc_version or "", sources, n, depth)
             for f in r.findings:
                 if f.file is None:
                     f.file = root
@@ -123,12 +123,12 @@ def _run_mythril(sb: Sandbox, files: list[SourceFile], comp: CompileResult) -> T
     return _combine("mythril", results)
 
 
-def _run_echidna(sb: Sandbox, files: list[SourceFile], comp: CompileResult) -> ToolResult:
+def _run_echidna(sb: Sandbox, files: list[SourceFile], comp: CompileResult, depth: str = "full") -> ToolResult:
     if not sb.available("echidna"):
         return ToolResult(tool="echidna", status="unavailable", message="Echidna is not installed in this sandbox.")
     version = comp.solc_version or ""
     user_harness = [f for f in files if _USER_HARNESS_RE.search(f.content)]
-    extra = {ECHIDNA_CONFIG_REL: echidna_config_yaml()}
+    extra = {ECHIDNA_CONFIG_REL: echidna_config_yaml(depth=depth)}
     if user_harness:
         # The user wrote their own harness: run it as given, on each contract that has properties.
         f = user_harness[0]
@@ -152,7 +152,7 @@ def _run_echidna(sb: Sandbox, files: list[SourceFile], comp: CompileResult) -> T
         note = "Generated a harness with the properties: " + ", ".join(h.properties)
     with workspace(files, extra) as ws:
         argv = echidna_argv(sb, target_rel, contract)
-        r = sb.run("echidna", argv, ws, limits_for("echidna"), env={"SOLC_VERSION": version})
+        r = sb.run("echidna", argv, ws, limits_for("echidna", depth), env={"SOLC_VERSION": version})
     status, msg = runners._status_from(r)
     result = ToolResult(
         tool="echidna", status=status, duration_s=r.duration_s, command=argv,
@@ -206,8 +206,12 @@ def analyse(
     tools: Iterable[str] = ALL_TOOLS,
     on_update: Update | None = None,
     parallel: bool = True,
+    depth: str = "full",
 ) -> Report:
+    """`depth`: "full" (the configured limits) or "quick" (smaller Mythril and Echidna limits)."""
     validate(files)
+    if depth not in DEPTHS:
+        raise InputError(f"Unknown audit depth {depth!r}; use quick or full.")
     sb = sb or default_sandbox()
     tools = [t for t in ALL_TOOLS if t in set(tools)]
     comp = compile_only(files, sb)
@@ -221,8 +225,8 @@ def analyse(
 
     jobs = {
         "slither": lambda: _run_slither(sb, files, comp.solc_version),
-        "mythril": lambda: _run_mythril(sb, files, comp),
-        "echidna": lambda: _run_echidna(sb, files, comp),
+        "mythril": lambda: _run_mythril(sb, files, comp, depth),
+        "echidna": lambda: _run_echidna(sb, files, comp, depth),
     }
 
     def go(t: str) -> ToolResult:

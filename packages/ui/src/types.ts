@@ -13,6 +13,9 @@ export type ToolStatus = "queued" | "running" | "ok" | "timeout" | "error" | "un
 
 export const TOOLS: ToolName[] = ["slither", "mythril", "echidna"];
 
+/** quick: Mythril and Echidna with smaller limits (config/tools.json "quick"); full: the configured limits. */
+export type Depth = "quick" | "full";
+
 export const CLASS_LABEL: Record<VulnClass, string> = {
   reentrancy: "Reentrancy",
   integer_overflow: "Integer overflow/underflow",
@@ -88,6 +91,8 @@ export interface AuditState {
   status: "queued" | "running" | "done" | "error";
   position: number;
   tools: Partial<Record<ToolName, ToolResult>>;
+  /** While tools run: the merged ranking of the tools finished so far (empty once `report` is set). */
+  merged?: MergedFinding[];
   report: Report | null;
   error: string | null;
 }

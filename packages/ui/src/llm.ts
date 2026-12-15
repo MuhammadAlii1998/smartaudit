@@ -46,6 +46,8 @@ export class WebLLMEngine implements ChatEngine {
   readonly label: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private engine: any = null;
+  // One generation at a time: the AI review and the chat share the model.
+  private queue: Promise<unknown> = Promise.resolve();
 
   constructor(modelId = WEB_MODELS[0].id) {
     this.id = `webllm:${modelId}`;
@@ -61,8 +63,15 @@ export class WebLLMEngine implements ChatEngine {
     });
   }
 
-  async complete(messages: ChatMessage[], signal?: AbortSignal) {
+  complete(messages: ChatMessage[], signal?: AbortSignal): Promise<string> {
+    const run = this.queue.then(() => this.generate(messages, signal));
+    this.queue = run.catch(() => undefined);
+    return run;
+  }
+
+  private async generate(messages: ChatMessage[], signal?: AbortSignal) {
     if (!this.engine) throw new Error("Model not loaded.");
+    if (signal?.aborted) throw new DOMException("Cancelled", "AbortError");
     signal?.addEventListener("abort", () => this.engine?.interruptGenerate?.());
     const r = await this.engine.chat.completions.create({
       messages: toPlainRoles(messages),

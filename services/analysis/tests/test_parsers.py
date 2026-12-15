@@ -112,3 +112,19 @@ def test_mythril_budget_is_split_across_contracts():
     assert mythril_execution_timeout(1) == 120  # capped by execution_timeout_s
     assert mythril_execution_timeout(7) == 34  # 300 * 0.8 / 7
     assert mythril_execution_timeout(100) == 15  # floor
+
+
+def test_quick_depth_uses_smaller_limits_for_mythril_and_echidna():
+    from smartaudit_analysis.runners import echidna_config_yaml, limits_for, mythril_argv
+    from smartaudit_analysis.sandbox import LocalSandbox
+
+    sb = LocalSandbox()
+    full, quick = mythril_argv(sb, "a.sol"), mythril_argv(sb, "a.sol", depth="quick")
+    val = lambda argv, flag: int(argv[argv.index(flag) + 1])  # noqa: E731
+    assert val(quick, "--max-depth") < val(full, "--max-depth")
+    assert val(quick, "--execution-timeout") < val(full, "--execution-timeout")
+    assert limits_for("mythril", "quick").timeout_s < limits_for("mythril").timeout_s
+    assert limits_for("echidna", "quick").timeout_s < limits_for("echidna").timeout_s
+    assert limits_for("slither", "quick") == limits_for("slither")
+    assert "testLimit: 5000" in echidna_config_yaml(depth="quick")
+    assert "testLimit: 20000" in echidna_config_yaml()
